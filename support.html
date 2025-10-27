@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SecuLearn AI — Підтримати проєкт</title>
+<meta name="description" content="Підтримайте розвиток SecuLearn AI — платформи для кіберосвіти з симуляціями атак.">
+<link rel="icon" type="image/png" href="favicon.png" />
+<style>
+/* === базовые переменные, общий стиль === */
+:root {
+  --bg:#0b0e1a;
+  --fg:#eaf1ff;
+  --muted:#a5b1c7;
+  --card:#11162a;
+  --line:#223054;
+  --brand1:#00c6c2;
+  --brand2:#6b4eff;
+  --radius-xl:20px;
+  --radius-lg:14px;
+  --shadow:0 24px 60px rgba(0,0,0,.6);
+  --grad-ui:radial-gradient(1200px 600px at 80% -10%,rgba(107,78,255,.22),transparent 60%),radial-gradient(900px 400px at 0% 100%,rgba(0,198,194,.22),transparent 60%),var(--bg);
+  --button-grad:linear-gradient(135deg,var(--brand1),var(--brand2));
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body {
+  margin:0;
+  background:var(--grad-ui);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:20px;
+}
+
+/* header, nav */
+header.site-header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 24px;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  color:var(--fg);
+  text-decoration:none;
+}
+.logo-badge {
+  width:36px;height:36px;
+  border-radius:10px;
+  background:var(--button-grad);
+  display:grid;place-items:center;
+  font-weight:900;
+  color:#001018;
+}
+.navbar {
+  display:flex;flex-wrap:wrap;gap:10px;
+  font-size:14px;
+}
+.navbar a {
+  color:var(--fg);text-decoration:none;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:10px 14px;
+  border-radius:var(--radius-lg);
+}
+.navbar a:hover {background:rgba(255,255,255,.07);}
+.lang-switch {
+  display:flex;gap:6px;font-size:13px;color:var(--muted);
+}
+.lang-switch button {
+  background:none;border:0;color:var(--muted);
+  cursor:pointer;padding:4px 8px;border-radius:8px;
+}
+.lang-switch button.active {
+  background:rgba(255,255,255,.08);
+  color:var(--fg);
+}
+
+/* main section */
+section {margin-bottom:40px;}
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.h1{font-size:2rem;font-weight:800;margin:0 0 12px;}
+.h2{font-size:1.3rem;font-weight:700;margin:0 0 8px;}
+.lead{color:var(--muted);margin-bottom:20px;}
+.badge-chip {
+  background:#0c1a33;
+  border:1px solid var(--line);
+  color:#cfe3ff;
+  padding:8px 12px;
+  border-radius:999px;
+  display:inline-block;
+  font-size:.8rem;
+  margin-bottom:10px;
+}
+.btn {
+  border:0;
+  border-radius:var(--radius-lg);
+  cursor:pointer;
+  font-weight:700;
+  padding:12px 16px;
+  font-size:.9rem;
+}
+.btn-primary {background:var(--button-grad);color:#001018;}
+.btn-ghost {background:transparent;border:2px solid var(--line);color:var(--fg);}
+
+/* donate tiers */
+.tiers {
+  display:grid;
+  gap:20px;
+}
+@media(min-width:900px){.tiers{grid-template-columns:repeat(3,1fr);}}
+.tier {
+  background:#0d1730;
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.tier h3 {margin:0 0 6px;}
+.tier p {color:var(--muted);font-size:.9rem;line-height:1.4;}
+
+/* footer */
+footer.site-footer {
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+}
+
+/* modal + toast reuse */
+.toast {
+  position:fixed;bottom:16px;right:16px;
+  background:#0e233c;color:#dff7ff;
+  padding:12px 14px;border-radius:14px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  opacity:0;transform:translateY(10px);
+  transition:.3s;
+}
+.toast.show {opacity:1;transform:translateY(0);}
+.modal-overlay {
+  position:fixed;inset:0;
+  background:rgba(4,8,20,.7);
+  display:none;align-items:center;justify-content:center;
+  z-index:999;
+}
+.modal-overlay.active {display:flex;}
+.modal-box {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  max-width:500px;width:100%;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.modal-head {
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+}
+.modal-body {padding:20px;}
+label{font-size:.8rem;color:#cfe3ff;display:block;margin-bottom:6px;}
+.input{width:100%;padding:10px 12px;border:1px solid var(--line);
+background:#0c1830;border-radius:10px;color:var(--fg);margin-bottom:12px;}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="logo-badge">SL</span>SecuLearn&nbsp;AI</a>
+    <nav class="navbar">
+      <a href="index.html">Головна</a>
+      <a href="pricing.html">Тарифи</a>
+      <a href="support.html" style="background:rgba(255,255,255,.1);">Підтримати</a>
+    </nav>
+    <div class="lang-switch">
+      <button class="active" data-lang="uk">UA</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="pl">PL</button>
+    </div>
+  </header>
+
+  <section>
+    <div class="card">
+      <div class="badge-chip">Підтримайте розвиток</div>
+      <h1 class="h1">Допоможіть SecuLearn AI зростати</h1>
+      <p class="lead">Кожен внесок наближає до запуску навчальної платформи, що допоможе українським компаніям підвищити кіберстійкість.</p>
+      <button class="btn btn-primary" data-open="donateModal">Підтримати зараз</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Supporter</h3>
+        <p>Внесок від 200 грн. Отримайте цифровий бейдж вдячності й ранній доступ до демо.</p>
+      </div>
+      <div class="tier">
+        <h3>Defender</h3>
+        <p>Внесок від 1000 грн. Ім’я в розділі підтримувачів проєкту + бейдж “Defender”.</p>
+      </div>
+      <div class="tier">
+        <h3>Guardian</h3>
+        <p>Внесок від 5000 грн. Ім’я у списку почесних меценатів, бейдж “Guardian” та ранній доступ до корпоративного модуля.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    © 2025 SecuLearn AI · <a href="legal.html" style="color:#00c6c2;">Політика конфіденційності</a>
+  </footer>
+</div>
+
+<!-- modal -->
+<div class="modal-overlay" id="donateModal">
+  <div class="modal-box">
+    <div class="modal-head">Підтримати проєкт</div>
+    <div class="modal-body">
+      <label>Email для бейджа</label>
+      <input class="input" id="don_email" placeholder="you@email.com">
+      <label>Рівень підтримки</label>
+      <select class="input" id="don_tier">
+        <option>Supporter — від 200 грн</option>
+        <option>Defender — від 1000 грн</option>
+        <option>Guardian — від 5000 грн</option>
+      </select>
+      <label>Сума (грн)</label>
+      <input class="input" id="don_amount" placeholder="200 / 1000 / 5000...">
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="donateModal">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitDon()">Підтвердити</button>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:10px;">
+        Після підтвердження ви будете перенаправлені на Monobank або WayForPay для оплати.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Дякуємо за підтримку!</div>
+
+<script>
+const toastEl = document.getElementById('toast');
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'),3000);
+}
+
+function submitDon(){
+  const amount = document.getElementById('don_amount').value;
+  closeModal('donateModal');
+  showToast('Дякуємо за підтримку!');
+
+  // redirect (приклад)
+  if(amount >= 5000){window.open('https://send.monobank.ua/jar/guardian-link','_blank');}
+  else if(amount >= 1000){window.open('https://send.monobank.ua/jar/defender-link','_blank');}
+  else {window.open('https://send.monobank.ua/jar/supporter-link','_blank');}
+}
+
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openModal(btn.dataset.open)));
+document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>closeModal(btn.dataset.close)));
+</script>
+</body>
+</html>

@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SecuLearn AI — Тарифи та передзамовлення</title>
+<meta name="description" content="Плани передзамовлення SecuLearn AI: Solo, Team, Corporate. Симуляції атак, AI-тренер, аналітика ризиків.">
+<style>
+:root {
+  --bg:#0b0e1a;
+  --fg:#eaf1ff;
+  --muted:#a5b1c7;
+  --card:#11162a;
+  --line:#223054;
+  --brand1:#00c6c2;
+  --brand2:#6b4eff;
+  --radius-xl:20px;
+  --radius-lg:14px;
+  --shadow:0 24px 60px rgba(0,0,0,.6);
+  --grad-ui:radial-gradient(1200px 600px at 80% -10%,rgba(107,78,255,.22),transparent 60%),radial-gradient(900px 400px at 0% 100%,rgba(0,198,194,.22),transparent 60%),var(--bg);
+  --button-grad:linear-gradient(135deg,var(--brand1),var(--brand2));
+  --card-grad:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,0) 70%);
+  --accent-bg:#0d1935;
+  --accent-border:#2b3a64;
+  --chip-bg:#0c1a33;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body {
+  margin:0;
+  background:var(--grad-ui);
+  color:var(--fg);
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:20px 20px 80px;
+}
+header.site-header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 24px;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:15px;
+  color:var(--fg);
+  text-decoration:none;
+}
+.logo-badge {
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--button-grad);
+  color:#001018;
+  font-weight:900;
+  font-size:14px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+.navbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+.navbar a {
+  color:var(--fg);
+  text-decoration:none;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:10px 14px;
+  border-radius:var(--radius-lg);
+}
+.navbar a:hover { background:rgba(255,255,255,.07); }
+.lang-switch {
+  display:flex;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+.lang-switch button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:8px;
+  line-height:1.2;
+}
+.lang-switch button.active {
+  background:rgba(255,255,255,.08);
+  color:var(--fg);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* Sections */
+section { margin-bottom:40px; }
+.card {
+  background:var(--card);
+  background-image:var(--card-grad);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  padding:20px 20px;
+}
+.h1 {
+  font-size:2rem;
+  line-height:1.2;
+  font-weight:800;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+@media(min-width:768px){
+  .h1 {font-size:2.2rem;}
+}
+.h2 {
+  font-size:1.4rem;
+  line-height:1.3;
+  font-weight:800;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+.lead {
+  color:var(--muted);
+  font-size:1rem;
+  margin:0 0 16px;
+}
+.small-note {
+  font-size:.8rem;
+  line-height:1.4;
+  color:var(--muted);
+}
+.badge-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  background:var(--chip-bg);
+  border:1px solid var(--line);
+  color:#cfe3ff;
+  padding:8px 12px;
+  border-radius:999px;
+  margin:0 8px 8px 0;
+  white-space:nowrap;
+}
+
+/* Pricing cards layout */
+.pricing-grid {
+  display:grid;
+  gap:16px;
+}
+@media(min-width:900px){
+  .pricing-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+.price-card {
+  background:#0d1730;
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  padding:16px 16px 20px;
+  display:flex;
+  flex-direction:column;
+  min-height:320px;
+  position:relative;
+}
+.price-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:12px;
+}
+.plan-name {
+  font-weight:700;
+  color:var(--fg);
+  font-size:1.1rem;
+  line-height:1.3;
+}
+.plan-for {
+  color:var(--muted);
+  font-size:.8rem;
+  line-height:1.4;
+}
+.plan-price {
+  font-weight:700;
+  font-size:1.2rem;
+  line-height:1.2;
+  color:var(--brand1);
+  text-align:right;
+}
+.plan-desc {
+  font-size:.85rem;
+  color:var(--muted);
+  line-height:1.4;
+  margin-bottom:12px;
+}
+ul.plan-features {
+  margin:0 0 16px;
+  padding-left:20px;
+  font-size:.85rem;
+  color:var(--fg);
+  line-height:1.4;
+}
+ul.plan-features li { margin-bottom:8px; }
+
+.price-actions {
+  margin-top:auto;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.btn {
+  appearance:none;
+  border:0;
+  border-radius:var(--radius-lg);
+  font-weight:700;
+  cursor:pointer;
+  padding:12px 14px;
+  line-height:1.2;
+  box-shadow:0 16px 32px rgba(0,0,0,.6);
+  font-size:.9rem;
+}
+.btn-primary {
+  background:var(--button-grad);
+  color:#001018;
+}
+.btn-ghost {
+  background:transparent;
+  color:var(--fg);
+  border:2px solid var(--line);
+  font-size:.8rem;
+}
+
+/* value blocks */
+.grid-two {
+  display:grid;
+  gap:16px;
+}
+@media(min-width:900px){
+  .grid-two {
+    grid-template-columns:1fr 1fr;
+  }
+}
+.highlight-block {
+  background:var(--accent-bg);
+  border:1px solid var(--accent-border);
+  border-radius:var(--radius-xl);
+  padding:16px;
+  font-size:.85rem;
+  line-height:1.5;
+  box-shadow:var(--shadow);
+  color:var(--muted);
+}
+
+/* footer */
+footer.site-footer {
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+  line-height:1.5;
+}
+footer.site-footer a {
+  color:var(--brand1);
+  text-decoration:none;
+}
+footer.site-footer a:hover{text-decoration:underline}
+
+/* Toast + Modal (reuse same styles as index) */
+.toast {
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  background:#0e233c;
+  border:1px solid var(--line);
+  color:#dff7ff;
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:var(--shadow);
+  font-size:.8rem;
+  line-height:1.4;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.25s;
+  z-index:9999;
+}
+.toast.show {
+  opacity:1;
+  transform:translateY(0);
+}
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(4,8,20,.7);
+  z-index:999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay.active {
+  display:flex;
+}
+.modal-box {
+  width:100%;
+  max-width:500px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.modal-head {
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+  font-size:1rem;
+  color:var(--fg);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-body { padding:20px; }
+label {
+  font-size:.8rem;
+  color:#cfe3ff;
+  display:block;
+  margin-bottom:6px;
+  font-weight:500;
+}
+.input {
+  width:100%;
+  padding:12px 12px;
+  background:#0c1830;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--fg);
+  font-size:.9rem;
+  line-height:1.3;
+  margin-bottom:14px;
+}
+textarea.input {
+  min-height:80px;
+  resize:vertical;
+}
+.form-row-2col {
+  display:grid;
+  gap:12px;
+}
+@media(min-width:480px){
+  .form-row-2col {grid-template-columns:1fr 1fr;}
+}
+.form-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+.close-btn {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:.8rem;
+  padding:6px 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast" data-i18n="toast_default">
+  Дякуємо! Ми зв’яжемось протягом 24 годин.
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="logo-badge">SL</span>
+      <span>SecuLearn&nbsp;AI</span>
+    </a>
+
+    <nav class="navbar">
+      <a href="index.html#problem" data-i18n="nav_problem">Проблема</a>
+      <a href="index.html#solution" data-i18n="nav_solution">Рішення</a>
+      <a href="index.html#how" data-i18n="nav_how">Як це працює</a>
+      <a href="pricing.html" data-i18n="nav_pricing">Тарифи</a>
+      <a href="index.html#support" data-i18n="nav_support">Підтримати</a>
+      <a href="index.html#pilot" class="btn btn-primary btn-small" style="text-decoration:none;color:#001018;" data-i18n="nav_pilot">
+        Пілот
+      </a>
+    </nav>
+
+    <div class="lang-switch">
+      <button class="active" data-lang="uk">UA</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="pl">PL</button>
+    </div>
+  </header>
+
+  <!-- HERO / INTRO -->
+  <section>
+    <div class="card">
+      <div class="badge-chip" data-i18n="pricing_badge">
+        Оберіть ваш старт
+      </div>
+      <h1 class="h1" data-i18n="pricing_headline">
+        Тарифи та передзамовлення
+      </h1>
+      <p class="lead" data-i18n="pricing_lead">
+        Ви можете забронювати доступ зі знижкою або запросити пілот для всієї організації.
+      </p>
+
+      <div class="flex-row" style="margin-bottom:8px;">
+        <button class="btn btn-primary" data-open="preModal" data-i18n="pricing_cta_preorder">
+          Передзамовити доступ (зі знижкою)
+        </button>
+        <button class="btn btn-ghost" data-open="pilotModal" data-i18n="pricing_cta_pilot">
+          Запросити пілотне впровадження
+        </button>
+      </div>
+
+      <p class="small-note" data-i18n="pricing_legal">
+        Пілот — це 1–2 місяці симуляцій атак, навчання співробітників та підсумковий звіт ризиків для керівництва.
+      </p>
+    </div>
+  </section>
+
+  <!-- PRICING CARDS -->
+  <section>
+    <div class="pricing-grid">
+
+      <!-- SOLO -->
+      <div class="price-card">
+        <div class="price-head">
+          <div>
+            <div class="plan-name" data-i18n="solo_name">Solo</div>
+            <div class="plan-for" data-i18n="solo_for">Окремий спеціаліст</div>
+          </div>
+          <div class="plan-price" data-i18n="solo_price">
+            $60 / рік
+          </div>
+        </div>
+
+        <div class="plan-desc" data-i18n="solo_desc">
+          Для фахівців, які хочуть прокачати кібергігієну і підтвердити це сертифікатом.
+        </div>
+
+        <ul class="plan-features">
+          <li data-i18n="solo_f1">Базові курси й тести (фішинг, паролі, соцінженерія)</li>
+          <li data-i18n="solo_f2">AI-пояснення після кожної помилки</li>
+          <li data-i18n="solo_f3">Особистий сертифікат проходження</li>
+        </ul>
+
+        <div class="price-actions">
+          <button class="btn btn-primary" data-open="preModal" data-i18n="solo_btn_pre">
+            Передзамовити
+          </button>
+        </div>
+      </div>
+
+      <!-- TEAM -->
+      <div class="price-card" style="border:2px solid var(--brand2);">
+        <div class="price-head">
+          <div>
+            <div class="plan-name" data-i18n="team_name">Team</div>
+            <div class="plan-for" data-i18n="team_for">Команда до ~20 людей</div>
+          </div>
+          <div class="plan-price" data-i18n="team_price">
+            $600 / рік
+          </div>
+        </div>
+
+        <div class="plan-desc" data-i18n="team_desc">
+          Для невеликої компанії або відділу. Ви бачите прогрес людей і отримуєте рекомендації.
+        </div>
+
+        <ul class="plan-features">
+          <li data-i18n="team_f1">Панель менеджера безпеки / HR</li>
+          <li data-i18n="team_f2">Рейтинг ризику по співробітниках</li>
+          <li data-i18n="team_f3">Сертифікати для внутрішнього комплаєнсу</li>
+        </ul>
+
+        <div class="price-actions">
+          <button class="btn btn-primary" data-open="preModal" data-i18n="team_btn_pre">
+            Передзамовити Team
+          </button>
+          <button class="btn btn-ghost" data-open="pilotModal" data-i18n="team_btn_pilot">
+            Пілот впровадження
+          </button>
+        </div>
+      </div>
+
+      <!-- CORPORATE -->
+      <div class="price-card">
+        <div class="price-head">
+          <div>
+            <div class="plan-name" data-i18n="corp_name">Corporate</div>
+            <div class="plan-for" data-i18n="corp_for">Відділи / організація до ~100 людей</div>
+          </div>
+          <div class="plan-price" data-i18n="corp_price">
+            $3000 / рік
+          </div>
+        </div>
+
+        <div class="plan-desc" data-i18n="corp_desc">
+          Для бізнесу або держсектору, де потрібно офіційно підтверджувати кібер-обізнаність персоналу.
+        </div>
+
+        <ul class="plan-features">
+          <li data-i18n="corp_f1">Кастомні сценарії атак під вашу сферу</li>
+          <li data-i18n="corp_f2">Офіційні звіти для керівництва / аудиторів</li>
+          <li data-i18n="corp_f3">Готовність до внутрішніх політик безпеки</li>
+        </ul>
+
+        <div class="price-actions">
+          <button class="btn btn-primary" data-open="pilotModal" data-i18n="corp_btn_pilot">
+            Запросити пілот
+          </button>
+          <button class="btn btn-ghost" data-open="preModal" data-i18n="corp_btn_pre">
+            Передзамовити Corporate
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VALUE BLOCKS -->
+  <section>
+    <div class="grid-two">
+
+      <div class="highlight-block">
+        <div class="h2" style="margin:0 0 8px;" data-i18n="value_leadership_title">
+          Для керівництва / безпеки
+        </div>
+        <div style="font-size:.9rem; color:var(--fg); line-height:1.5;" data-i18n="value_leadership_text">
+          Ви отримуєте карту людських ризиків: хто клікає на підозрілі посилання, хто передає конфіденційні дані стороннім “контрагентам”, які підрозділи найбільш уразливі. Це те, чого не дають звичайні курси.
+        </div>
+      </div>
+
+      <div class="highlight-block">
+        <div class="h2" style="margin:0 0 8px;" data-i18n="value_team_title">
+          Для вашої команди
+        </div>
+        <div style="font-size:.9rem; color:var(--fg); line-height:1.5;" data-i18n="value_team_text">
+          Вони не слухають “нудну лекцію”. Вони отримують реальні атаки, роблять помилку — і AI одразу пояснює, чому це було небезпечно. Це формує поведінку, а не просто галочку “пройшов курс”.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>© 2025 SecuLearn AI</div>
+    <div>
+      <span data-i18n="footer_contact_label">Контакт:</span>
+      <a href="mailto:arthur.semak@gmail.com">arthur.semak@gmail.com</a>
+    </div>
+    <div>
+      <a href="legal.html" data-i18n="footer_privacy">Політика конфіденційності</a>
+      ·
+      <a href="legal.html" data-i18n="footer_terms">Умови та повернення</a>
+    </div>
+    <div style="margin-top:8px;color:#586384;" data-i18n="footer_status">
+      MVP stage · шукаємо партнерів для пілоту
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+
+<!-- ===== МОДАЛКИ (та же логика, что в index) ===== -->
+
+<!-- Toast -->
+<!-- уже есть #toast -->
+
+<!-- MODAL: Pilot -->
+<div class="modal-overlay" id="pilotModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span data-i18n="modal_pilot_title">Заявка на пілот</span>
+      <button class="close-btn" data-close="pilotModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_company">Компанія</label>
+          <input class="input" id="pilot_company" placeholder="ТОВ Приклад" />
+        </div>
+        <div>
+          <label data-i18n="modal_site">Сайт / посилання</label>
+          <input class="input" id="pilot_site" placeholder="https://" />
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_contact">Контактна особа</label>
+          <input class="input" id="pilot_name" placeholder="Ім’я та посада" />
+        </div>
+        <div>
+          <label>Email</label>
+          <input class="input" id="pilot_email" placeholder="you@company.com" />
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_phone">Телефон</label>
+          <input class="input" id="pilot_phone" placeholder="+380..." />
+        </div>
+        <div>
+          <label data-i18n="modal_size">Розмір команди</label>
+          <select class="input" id="pilot_size">
+            <option>10–20</option>
+            <option>20–50</option>
+            <option>50–100</option>
+            <option>100+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_sector">Сфера</label>
+          <select class="input" id="pilot_sector">
+            <option>IT</option>
+            <option>Фінтех / банк</option>
+            <option>Державна установа</option>
+            <option>Освіта</option>
+            <option>Інше</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="modal_module">Пріоритетний модуль</label>
+          <select class="input" id="pilot_module">
+            <option>Phishing</option>
+            <option>Password hygiene</option>
+            <option>Social Engineering</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label data-i18n="modal_comment">Коментар</label>
+        <textarea class="input" id="pilot_note" placeholder="Коротко опишіть потреби"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="pilotModal" data-i18n="modal_cancel">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitPilot()" data-i18n="modal_send">Надіслати</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Preorder -->
+<div class="modal-overlay" id="preModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span data-i18n="modal_pre_title">Передзамовлення доступу</span>
+      <button class="close-btn" data-close="preModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row-2col">
+        <div>
+          <label>Email</label>
+          <input class="input" id="pre_email" placeholder="you@email.com" />
+        </div>
+        <div>
+          <label data-i18n="modal_plan">План</label>
+          <select class="input" id="pre_plan">
+            <option data-i18n="modal_plan1">Solo — $60/рік</option>
+            <option data-i18n="modal_plan2">Team — $600/рік</option>
+            <option data-i18n="modal_plan3">Corporate — $3000/рік</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label data-i18n="modal_billing">Коментар / деталі білінгу</label>
+        <textarea class="input" id="pre_note" placeholder="Нам виставити рахунок як ФОП чи як юр.особі?"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="preModal" data-i18n="modal_cancel">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitPre()" data-i18n="modal_book">Забронювати</button>
+      </div>
+
+      <div class="highlight-block" style="margin-top:14px;" data-i18n="modal_pre_note">
+        Після релізу ми надішлемо рахунок і посилання на оплату.  /* пізніше тут підключимо WayForPay */
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Donate (we keep it here too, in case we later add support cards on pricing) -->
+<div class="modal-overlay" id="donateModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span data-i18n="modal_donate_title">Підтримати проєкт</span>
+      <button class="close-btn" data-close="donateModal">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_tier">Рівень підтримки</label>
+          <select class="input" id="don_tier">
+            <option data-i18n="modal_tier1" value="Supporter">Supporter — від 200 грн</option>
+            <option data-i18n="modal_tier2" value="Defender">Defender — від 1000 грн</option>
+            <option data-i18n="modal_tier3" value="Guardian">Guardian — від 5000 грн</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="modal_amount">Сума (грн)</label>
+          <input class="input" id="don_amount" placeholder="200 / 500 / 1000..." />
+        </div>
+      </div>
+
+      <div>
+        <label data-i18n="modal_email_for_badge">Email для бейджа</label>
+        <input class="input" id="don_email" placeholder="you@email.com" />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="donateModal" data-i18n="modal_cancel">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitDon()" data-i18n="modal_confirm">Підтвердити</button>
+      </div>
+
+      <div class="highlight-block" style="margin-top:14px;" data-i18n="modal_donate_note">
+        Після підтвердження ми надішлемо вам цифровий бейдж із рангом (Supporter / Defender / Guardian).  /* пізніше тут буде Monobank / WayForPay */
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Toast =====
+const toastEl = document.getElementById('toast');
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'), 3000);
+}
+
+// ===== Modals =====
+function openModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.add('active'); }
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.remove('active'); }
+}
+document.querySelectorAll("[data-open]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = btn.getAttribute("data-open");
+    openModal(target);
+  });
+});
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = btn.getAttribute("data-close");
+    closeModal(target);
+  });
+});
+
+// ===== Submit (stub) =====
+function submitPilot(){
+  closeModal("pilotModal");
+  showToast(currentLangMap.toast_pilot || "Заявка на пілот відправлена. Ми зв’яжемось протягом 24 годин.");
+}
+function submitPre(){
+  closeModal("preModal");
+  showToast(currentLangMap.toast_pre || "Передзамовлення збережено. Ми надішлемо деталі на email.");
+}
+function submitDon(){
+  closeModal("donateModal");
+  showToast(currentLangMap.toast_don || "Дякуємо за підтримку! Ваш бейдж буде надіслано на email.");
+}
+
+// ===== i18n =====
+const langButtons = document.querySelectorAll(".lang-switch button");
+
+const dict = {
+  uk: {
+    nav_problem:"Проблема",
+    nav_solution:"Рішення",
+    nav_how:"Як це працює",
+    nav_pricing:"Тарифи",
+    nav_support:"Підтримати",
+    nav_pilot:"Пілот",
+
+    pricing_badge:"Оберіть ваш старт",
+    pricing_headline:"Тарифи та передзамовлення",
+    pricing_lead:"Ви можете забронювати доступ зі знижкою або запросити пілот для всієї організації.",
+    pricing_cta_preorder:"Передзамовити доступ (зі знижкою)",
+    pricing_cta_pilot:"Запросити пілотне впровадження",
+    pricing_legal:"Пілот — це 1–2 місяці симуляцій атак, навчання співробітників та підсумковий звіт ризиків для керівництва.",
+
+    solo_name:"Solo",
+    solo_for:"Окремий спеціаліст",
+    solo_price:"$60 / рік",
+    solo_desc:"Для фахівців, які хочуть прокачати кібергігієну і підтвердити це сертифікатом.",
+    solo_f1:"Базові курси й тести (фішинг, паролі, соцінженерія)",
+    solo_f2:"AI-пояснення після кожної помилки",
+    solo_f3:"Особистий сертифікат проходження",
+    solo_btn_pre:"Передзамовити",
+
+    team_name:"Team",
+    team_for:"Команда до ~20 людей",
+    team_price:"$600 / рік",
+    team_desc:"Для невеликої компанії або відділу. Ви бачите прогрес людей і отримуєте рекомендації.",
+    team_f1:"Панель менеджера безпеки / HR",
+    team_f2:"Рейтинг ризику по співробітниках",
+    team_f3:"Сертифікати для внутрішнього комплаєнсу",
+    team_btn_pre:"Передзамовити Team",
+    team_btn_pilot:"Пілот впровадження",
+
+    corp_name:"Corporate",
+    corp_for:"Відділи / організація до ~100 людей",
+    corp_price:"$3000 / рік",
+    corp_desc:"Для бізнесу або держсектору, де потрібно офіційно підтверджувати кібер-обізнаність персоналу.",
+    corp_f1:"Кастомні сценарії атак під вашу сферу",
+    corp_f2:"Офіційні звіти для керівництва / аудиторів",
+    corp_f3:"Готовність до внутрішніх політик безпеки",
+    corp_btn_pilot:"Запросити пілот",
+    corp_btn_pre:"Передзамовити Corporate",
+
+    value_leadership_title:"Для керівництва / безпеки",
+    value_leadership_text:"Ви отримуєте карту людських ризиків: хто клікає на підозрілі посилання, хто передає конфіденційні дані стороннім “контрагентам”, які підрозділи найбільш уразливі. Це те, чого не дають звичайні курси.",
+    value_team_title:"Для вашої команди",
+    value_team_text:"Вони не слухають “нудну лекцію”. Вони отримують реальні атаки, роблять помилку — і AI одразу пояснює, чому це було небезпечно. Це формує поведінку, а не просто галочку “пройшов курс”.",
+
+    footer_contact_label:"Контакт:",
+    footer_privacy:"Політика конфіденційності",
+    footer_terms:"Умови та повернення",
+    footer_status:"MVP stage · шукаємо партнерів для пілоту",
+
+    toast_default:"Дякуємо! Ми зв’яжемось протягом 24 годин.",
+    toast_pilot:"Заявка на пілот відправлена. Ми зв’яжемось протягом 24 годин.",
+    toast_pre:"Передзамовлення збережено. Ми надішлемо деталі на email.",
+    toast_don:"Дякуємо за підтримку! Ваш бейдж буде надіслано на email.",
+
+    modal_pilot_title:"Заявка на пілот",
+    modal_pre_title:"Передзамовлення доступу",
+    modal_donate_title:"Підтримати проєкт",
+    modal_company:"Компанія",
+    modal_site:"Сайт / посилання",
+    modal_contact:"Контактна особа",
+    modal_phone:"Телефон",
+    modal_size:"Розмір команди",
+    modal_sector:"Сфера",
+    modal_module:"Пріоритетний модуль",
+    modal_comment:"Коментар",
+    modal_plan:"План",
+    modal_plan1:"Solo — $60/рік",
+    modal_plan2:"Team — $600/рік",
+    modal_plan3:"Corporate — $3000/рік",
+    modal_billing:"Коментар / деталі білінгу",
+    modal_tier:"Рівень підтримки",
+    modal_tier1:"Supporter — від 200 грн",
+    modal_tier2:"Defender — від 1000 грн",
+    modal_tier3:"Guardian — від 5000 грн",
+    modal_amount:"Сума (грн)",
+    modal_email_for_badge:"Email для бейджа",
+    modal_cancel:"Скасувати",
+    modal_send:"Надіслати",
+    modal_book:"Забронювати",
+    modal_confirm:"Підтвердити",
+    modal_pre_note:"Після релізу ми надішлемо рахунок і посилання на оплату.  /* пізніше тут підключимо WayForPay */",
+    modal_donate_note:"Після підтвердження ми надішлемо вам цифровий бейдж із рангом (Supporter / Defender / Guardian).  /* пізніше тут буде Monobank / WayForPay */"
+  },
+
+  en: {
+    nav_problem:"The Problem",
+    nav_solution:"Our Solution",
+    nav_how:"How it Works",
+    nav_pricing:"Pricing",
+    nav_support:"Support Us",
+    nav_pilot:"Pilot",
+
+    pricing_badge:"Choose your starting point",
+    pricing_headline:"Pricing & Pre-order",
+    pricing_lead:"You can lock early access pricing or request a pilot for your whole organization.",
+    pricing_cta_preorder:"Pre-order access (discounted)",
+    pricing_cta_pilot:"Request pilot rollout",
+    pricing_legal:"Pilot = 1–2 months of attack simulations, employee training and a human risk report for leadership.",
+
+    solo_name:"Solo",
+    solo_for:"Individual professional",
+    solo_price:"$60 / year",
+    solo_desc:"For specialists who want to improve cyber hygiene and get a certificate.",
+    solo_f1:"Core modules & tests (phishing, passwords, social engineering)",
+    solo_f2:"AI explanations after each mistake",
+    solo_f3:"Personal completion certificate",
+    solo_btn_pre:"Pre-order",
+
+    team_name:"Team",
+    team_for:"Team up to ~20 people",
+    team_price:"$600 / year",
+    team_desc:"For a smaller company or department. You see progress and get recommendations.",
+    team_f1:"Security / HR manager dashboard",
+    team_f2:"Risk ranking by employee",
+    team_f3:"Certificates for internal compliance",
+    team_btn_pre:"Pre-order Team",
+    team_btn_pilot:"Pilot rollout",
+
+    corp_name:"Corporate",
+    corp_for:"Org / department up to ~100 people",
+    corp_price:"$3000 / year",
+    corp_desc:"For business or public sector that needs provable cyber awareness across staff.",
+    corp_f1:"Custom attack scenarios for your domain",
+    corp_f2:"Executive / audit-ready reports",
+    corp_f3:"Alignment with internal security policies",
+    corp_btn_pilot:"Request pilot",
+    corp_btn_pre:"Pre-order Corporate",
+
+    value_leadership_title:"For leadership / security",
+    value_leadership_text:"You get a human risk map: who clicks suspicious links, who leaks data to 'vendors', which departments are most exposed. Traditional trainings do not give you that.",
+    value_team_title:"For your team",
+    value_team_text:"They don’t just ‘watch a boring lecture’. They face real attacks, make a mistake — and AI explains instantly why that was dangerous. This builds behavior, not checkbox compliance.",
+
+    footer_contact_label:"Contact:",
+    footer_privacy:"Privacy Policy",
+    footer_terms:"Terms & Refunds",
+    footer_status:"MVP stage · seeking pilot partners",
+
+    toast_default:"Thanks! We’ll get back within 24h.",
+    toast_pilot:"Pilot request sent. We’ll contact you within 24h.",
+    toast_pre:"Pre-order saved. We’ll email you details.",
+    toast_don:"Thank you for supporting us! Your badge will be sent to your email.",
+
+    modal_pilot_title:"Pilot request",
+    modal_pre_title:"Pre-order access",
+    modal_donate_title:"Support the project",
+    modal_company:"Company",
+    modal_site:"Website / link",
+    modal_contact:"Contact person",
+    modal_phone:"Phone",
+    modal_size:"Team size",
+    modal_sector:"Sector",
+    modal_module:"Priority module",
+    modal_comment:"Comment",
+    modal_plan:"Plan",
+    modal_plan1:"Solo — $60/year",
+    modal_plan2:"Team — $600/year",
+    modal_plan3:"Corporate — $3000/year",
+    modal_billing:"Billing notes / details",
+    modal_tier:"Support level",
+    modal_tier1:"Supporter — from 200₴",
+    modal_tier2:"Defender — from 1000₴",
+    modal_tier3:"Guardian — from 5000₴",
+    modal_amount:"Amount (₴)",
+    modal_email_for_badge:"Email for badge",
+    modal_cancel:"Cancel",
+    modal_send:"Send",
+    modal_book:"Reserve",
+    modal_confirm:"Confirm",
+    modal_pre_note:"After launch we’ll send an invoice and payment link.  /* WayForPay coming next */",
+    modal_donate_note:"After confirmation we’ll send you a digital supporter badge (Supporter / Defender / Guardian).  /* Monobank / WayForPay next */"
+  },
+
+  pl: {
+    nav_problem:"Problem",
+    nav_solution:"Rozwiązanie",
+    nav_how:"Jak to działa",
+    nav_pricing:"Cennik",
+    nav_support:"Wesprzyj",
+    nav_pilot:"Pilotaż",
+
+    pricing_badge:"Wybierz punkt startowy",
+    pricing_headline:"Cennik i przedsprzedaż",
+    pricing_lead:"Możesz zablokować cenę wczesnego dostępu lub poprosić o pilotaż dla całej organizacji.",
+    pricing_cta_preorder:"Przedzamów dostęp (taniej)",
+    pricing_cta_pilot:"Poproś o pilotaż",
+    pricing_legal:"Pilotaż = 1–2 miesiące symulacji ataków, szkolenia pracowników i raport ryzyka ludzkiego dla zarządu.",
+
+    solo_name:"Solo",
+    solo_for:"Użytkownik indywidualny",
+    solo_price:"$60 / rok",
+    solo_desc:"Dla specjalistów, którzy chcą podnieść cyberhigienę i mieć certyfikat.",
+    solo_f1:"Podstawowe moduły i testy (phishing, hasła, socjotechnika)",
+    solo_f2:"Wyjaśnienia AI po każdym błędzie",
+    solo_f3:"Osobisty certyfikat ukończenia",
+    solo_btn_pre:"Przedzamów",
+
+    team_name:"Team",
+    team_for:"Zespół do ~20 osób",
+    team_price:"$600 / rok",
+    team_desc:"Dla małej firmy lub działu. Widzisz postęp ludzi i otrzymujesz rekomendacje.",
+    team_f1:"Panel menedżera bezpieczeństwa / HR",
+    team_f2:"Ranking ryzyka wg pracownika",
+    team_f3:"Certyfikaty dla wewnętrznego compliance",
+    team_btn_pre:"Przedzamów Team",
+    team_btn_pilot:"Pilotaż wdrożenia",
+
+    corp_name:"Corporate",
+    corp_for:"Organizacja / dział do ~100 osób",
+    corp_price:"$3000 / rok",
+    corp_desc:"Dla biznesu lub sektora publicznego, który musi udowodnić świadomość cyberzagrożeń personelu.",
+    corp_f1:"Scenariusze ataków dostosowane do branży",
+    corp_f2:"Raporty dla zarządu / audytorów",
+    corp_f3:"Zgodność z wewnętrznymi politykami bezpieczeństwa",
+    corp_btn_pilot:"Poproś o pilotaż",
+    corp_btn_pre:"Przedzamów Corporate",
+
+    value_leadership_title:"Dla zarządu / bezpieczeństwa",
+    value_leadership_text:"Dostajesz mapę ryzyka ludzkiego: kto klika podejrzane linki, kto przekazuje dane 'kontrahentom', które działy są najbardziej narażone. Zwykłe szkolenia tego nie dają.",
+    value_team_title:"Dla Twojego zespołu",
+    value_team_text:"To nie jest nudny wykład. To prawdziwe ataki, błąd — i AI natychmiast tłumaczy, dlaczego to było niebezpieczne. Budujemy zachowanie, a nie 'odhaczone szkolenie'.",
+
+    footer_contact_label:"Kontakt:",
+    footer_privacy:"Polityka prywatności",
+    footer_terms:"Warunki i zwroty",
+    footer_status:"Etap MVP · szukamy partnerów pilotażowych",
+
+    toast_default:"Dziękujemy! Skontaktujemy się w ciągu 24h.",
+    toast_pilot:"Zgłoszenie pilotażu wysłane. Skontaktujemy się w ciągu 24h.",
+    toast_pre:"Przedzamówienie zapisane. Szczegóły wyślemy mailem.",
+    toast_don:"Dziękujemy za wsparcie! Odznaka zostanie wysłana na e-mail.",
+
+    modal_pilot_title:"Zgłoszenie pilotażu",
+    modal_pre_title:"Przedzamówienie dostępu",
+    modal_donate_title:"Wesprzyj projekt",
+    modal_company:"Firma",
+    modal_site:"Strona / link",
+    modal_contact:"Osoba kontaktowa",
+    modal_phone:"Telefon",
+    modal_size:"Wielkość zespołu",
+    modal_sector:"Sektor",
+    modal_module:"Moduł priorytetowy",
+    modal_comment:"Komentarz",
+    modal_plan:"Plan",
+    modal_plan1:"Solo — $60/rok",
+    modal_plan2:"Team — $600/rok",
+    modal_plan3:"Corporate — $3000/rok",
+    modal_billing:"Uwagi rozliczeniowe / billing",
+    modal_tier:"Poziom wsparcia",
+    modal_tier1:"Supporter — od 200₴",
+    modal_tier2:"Defender — od 1000₴",
+    modal_tier3:"Guardian — od 5000₴",
+    modal_amount:"Kwota (₴)",
+    modal_email_for_badge:"E-mail do odznaki",
+    modal_cancel:"Anuluj",
+    modal_send:"Wyślij",
+    modal_book:"Rezerwuj",
+    modal_confirm:"Potwierdź",
+    modal_pre_note:"Po starcie wyślemy fakturę i link do płatności.  /* WayForPay wkrótce */",
+    modal_donate_note:"Po potwierdzeniu wyślemy Ci cyfrową odznakę wsparcia (Supporter / Defender / Guardian).  /* Monobank / WayForPay wkrótce */"
+  }
+};
+
+let currentLang = "uk";
+let currentLangMap = dict[currentLang];
+
+function applyLang(lang){
+  currentLang = lang;
+  currentLangMap = dict[lang] || dict.uk;
+
+  // подсветка активной кнопки
+  document.querySelectorAll(".lang-switch button").forEach(b=>{
+    if(b.getAttribute("data-lang")===lang){
+      b.classList.add("active");
+    } else {
+      b.classList.remove("active");
+    }
+  });
+
+  // заменить тексты
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if(!key) return;
+    if(currentLangMap[key] !== undefined){
+      el.innerHTML = currentLangMap[key];
+    }
+  });
+}
+
+// навесить клики
+langButtons.forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const lang = btn.getAttribute("data-lang") || "uk";
+    applyLang(lang);
+  });
+});
+
+// дефолт UA
+applyLang("uk");
+</script>
+
+</body>
+</html>

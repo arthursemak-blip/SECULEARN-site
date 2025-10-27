@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SecuLearn AI — кіберосвіта нового покоління</title>
+<meta name="description" content="Симуляції атак + AI-помічник + аналітика ризиків. SecuLearn AI навчає співробітників безпеці і показує керівництву, де слабкі місця.">
+<style>
+:root {
+  --bg:#0b0e1a;
+  --fg:#eaf1ff;
+  --muted:#a5b1c7;
+  --card:#11162a;
+  --line:#223054;
+  --brand1:#00c6c2;
+  --brand2:#6b4eff;
+  --danger:#ff4f6b;
+  --ok:#19d27e;
+  --warn:#ffbf47;
+  --radius-xl:20px;
+  --radius-lg:14px;
+  --shadow:0 24px 60px rgba(0,0,0,.6);
+  --grad-ui:radial-gradient(1200px 600px at 80% -10%,rgba(107,78,255,.22),transparent 60%),radial-gradient(900px 400px at 0% 100%,rgba(0,198,194,.22),transparent 60%),var(--bg);
+  --button-grad:linear-gradient(135deg,var(--brand1),var(--brand2));
+  --card-grad:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,0) 70%);
+  --accent-bg:#0d1935;
+  --accent-border:#2b3a64;
+  --chip-bg:#0c1a33;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body {
+  margin:0;
+  background:var(--grad-ui);
+  color:var(--fg);
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:20px 20px 80px;
+}
+header.site-header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 24px;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:15px;
+  color:var(--fg);
+  text-decoration:none;
+}
+.logo-badge {
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--button-grad);
+  color:#001018;
+  font-weight:900;
+  font-size:14px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+.navbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+.navbar a {
+  color:var(--fg);
+  text-decoration:none;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:10px 14px;
+  border-radius:var(--radius-lg);
+}
+.navbar a:hover { background:rgba(255,255,255,.07); }
+.lang-switch {
+  display:flex;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+.lang-switch button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:8px;
+  line-height:1.2;
+}
+.lang-switch button.active {
+  background:rgba(255,255,255,.08);
+  color:var(--fg);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* Sections */
+section { margin-bottom:40px; }
+.card {
+  background:var(--card);
+  background-image:var(--card-grad);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  padding:20px 20px;
+}
+.h1 {
+  font-size:2rem;
+  line-height:1.2;
+  font-weight:800;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+@media(min-width:768px){
+  .h1 {font-size:2.4rem;}
+}
+.h2 {
+  font-size:1.4rem;
+  line-height:1.3;
+  font-weight:800;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+.lead {
+  color:var(--muted);
+  font-size:1rem;
+  margin:0 0 16px;
+}
+.small-note {
+  font-size:.8rem;
+  line-height:1.4;
+  color:var(--muted);
+}
+.badge-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  background:var(--chip-bg);
+  border:1px solid var(--line);
+  color:#cfe3ff;
+  padding:8px 12px;
+  border-radius:999px;
+  margin:0 8px 8px 0;
+  white-space:nowrap;
+}
+
+/* Layout helpers */
+.grid-two {
+  display:grid;
+  gap:16px;
+}
+@media(min-width:900px){
+  .grid-two {
+    grid-template-columns:1fr 1fr;
+  }
+}
+.flex-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.kpis {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));
+  gap:10px;
+}
+.kpi-box {
+  background:#0d1730;
+  border:1px dashed var(--line);
+  border-radius:var(--radius-lg);
+  text-align:center;
+  padding:12px;
+}
+.kpi-box b {
+  font-size:1.2rem;
+  font-weight:700;
+  color:var(--fg);
+  display:block;
+}
+.kpi-box span {
+  display:block;
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* Buttons */
+.btn {
+  appearance:none;
+  border:0;
+  border-radius:var(--radius-lg);
+  font-weight:700;
+  cursor:pointer;
+  padding:14px 16px;
+  line-height:1.2;
+  box-shadow:0 16px 32px rgba(0,0,0,.6);
+  font-size:.9rem;
+}
+.btn-primary {
+  background:var(--button-grad);
+  color:#001018;
+}
+.btn-ghost {
+  background:transparent;
+  color:var(--fg);
+  border:2px solid var(--line);
+}
+.btn-small {
+  padding:10px 12px;
+  font-size:.8rem;
+}
+
+/* Lists */
+ul.clean,
+ol.clean {
+  margin:0;
+  padding-left:20px;
+  color:var(--fg);
+}
+ul.clean li,
+ol.clean li {
+  margin-bottom:8px;
+  font-size:.95rem;
+  line-height:1.4;
+}
+.highlight-block {
+  background:var(--accent-bg);
+  border:1px solid var(--accent-border);
+  border-radius:var(--radius-lg);
+  padding:12px 14px;
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* Pricing preview */
+.price-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:.9rem;
+}
+.price-table th {
+  text-align:left;
+  color:#cfe3ff;
+  font-weight:600;
+  padding:10px 8px;
+  border-bottom:1px solid var(--line);
+  font-size:.8rem;
+}
+.price-table td {
+  padding:10px 8px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+  color:var(--fg);
+}
+.t-center{text-align:center}
+
+/* FAQ */
+.faq-item {
+  background:#0d1730;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:14px 16px;
+  margin-bottom:10px;
+}
+.faq-q {
+  font-weight:600;
+  font-size:.95rem;
+  color:var(--fg);
+  margin-bottom:6px;
+}
+.faq-a {
+  font-size:.85rem;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+/* CTA bottom */
+.cta-final {
+  text-align:center;
+}
+
+/* Footer */
+footer.site-footer {
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+  line-height:1.5;
+}
+footer.site-footer a {
+  color:var(--brand1);
+  text-decoration:none;
+}
+footer.site-footer a:hover{text-decoration:underline}
+
+/* Toast */
+.toast {
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  background:#0e233c;
+  border:1px solid var(--line);
+  color:#dff7ff;
+  border-radius:var(--radius-lg);
+  padding:12px 14px;
+  box-shadow:var(--shadow);
+  font-size:.8rem;
+  line-height:1.4;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.25s;
+  z-index:9999;
+}
+.toast.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Modal */
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(4,8,20,.7);
+  z-index:999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay.active {
+  display:flex;
+}
+.modal-box {
+  width:100%;
+  max-width:500px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.modal-head {
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+  font-size:1rem;
+  color:var(--fg);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-body {
+  padding:20px;
+}
+label {
+  font-size:.8rem;
+  color:#cfe3ff;
+  display:block;
+  margin-bottom:6px;
+  font-weight:500;
+}
+.input {
+  width:100%;
+  padding:12px 12px;
+  background:#0c1830;
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  color:var(--fg);
+  font-size:.9rem;
+  line-height:1.3;
+  margin-bottom:14px;
+}
+textarea.input {
+  min-height:80px;
+  resize:vertical;
+}
+.form-row-2col {
+  display:grid;
+  gap:12px;
+}
+@media(min-width:480px){
+  .form-row-2col {grid-template-columns:1fr 1fr;}
+}
+.form-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+.close-btn {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:.8rem;
+  padding:6px 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast" data-i18n="toast_default">
+  Дякуємо! Ми зв’яжемось протягом 24 годин.
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="logo-badge">SL</span>
+      <span>SecuLearn&nbsp;AI</span>
+    </a>
+
+    <nav class="navbar">
+      <a href="#problem" data-i18n="nav_problem">Проблема</a>
+      <a href="#solution" data-i18n="nav_solution">Рішення</a>
+      <a href="#how" data-i18n="nav_how">Як це працює</a>
+      <a href="#pricing" data-i18n="nav_pricing">Тарифи</a>
+      <a href="#support" data-i18n="nav_support">Підтримати</a>
+      <a href="#pilot" class="btn btn-primary btn-small" style="text-decoration:none;color:#001018;" data-i18n="nav_pilot">
+        Пілот
+      </a>
+    </nav>
+
+    <div class="lang-switch">
+      <button class="active" data-lang="uk">UA</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="pl">PL</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="card">
+      <div class="badge-chip" data-i18n="hero_badge">
+        Кіберосвіта нового покоління
+      </div>
+      <h1 class="h1" data-i18n="hero_title">
+        Симуляції атак + AI-помічник + аналітика ризиків для вашої команди
+      </h1>
+      <p class="lead" data-i18n="hero_sub">
+        Ми навчаємо співробітників розпізнавати загрози та показуємо керівництву, де компанія уразлива.
+      </p>
+
+      <div class="flex-row" style="margin-bottom:16px;">
+        <button class="btn btn-primary" data-open="pilotModal" data-i18n="cta_pilot">
+          Подати заявку на пілот
+        </button>
+        <button class="btn btn-ghost" data-open="preModal" data-i18n="cta_preorder">
+          Передзамовити зі знижкою 20%
+        </button>
+        <button class="btn btn-ghost" data-open="donateModal" data-i18n="cta_support">
+          Підтримати проєкт
+        </button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi-box">
+          <b>70%</b>
+          <span data-i18n="hero_kpi1_desc">інцидентів починаються з помилки людини</span>
+        </div>
+        <div class="kpi-box">
+          <b>3×</b>
+          <span data-i18n="hero_kpi2_desc">швидше за звичайні “формальні курси”</span>
+        </div>
+        <div class="kpi-box">
+          <b>100%</b>
+          <span data-i18n="hero_kpi3_desc">локалізація 🇺🇦</span>
+        </div>
+      </div>
+
+      <div class="highlight-block" style="margin-top:16px;" data-i18n="hero_proof">
+        Ми вже ведемо перемовини з бізнесом та державним сектором в Україні щодо тестових впроваджень.
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОБЛЕМА -->
+  <section id="problem">
+    <div class="grid-two">
+      <div class="card">
+        <h2 class="h2" data-i18n="problem_title">Проблема</h2>
+        <p class="lead" data-i18n="problem_lead">
+          Український бізнес втрачає гроші через фішинг і людський фактор. Звичайні лекції не змінюють поведінку.
+        </p>
+        <ul class="clean">
+          <li data-i18n="problem_li1">До <b>70%</b> інцидентів кібербезпеки починаються з дій співробітника.</li>
+          <li data-i18n="problem_li2">Більшість “тренінгів” — це просто відео, які ніхто не слухає.</li>
+          <li data-i18n="problem_li3">Керівництво не бачить, де саме команда уразлива.</li>
+        </ul>
+        <p class="small-note" data-i18n="problem_src">
+          Джерела: CERT-UA, Verizon DBIR, власне опитування ринку (2025).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="h2" data-i18n="pain_title">Що болить керівництву</h2>
+        <ul class="clean">
+          <li data-i18n="pain_li1">“Як мені довести аудиторам, що люди навчені?”</li>
+          <li data-i18n="pain_li2">“Де найслабше місце: бухгалтерія? закупівлі? ІТ-відділ?”</li>
+          <li data-i18n="pain_li3">“Чи стане хтось крайнім, якщо нас зламають через фішинг?”</li>
+        </ul>
+        <div class="highlight-block" data-i18n="pain_note">
+          SecuLearn AI вирішує це не теорією, а практикою і вимірюваними метриками ризику.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РІШЕННЯ + ЯК ПРАЦЮЄ -->
+  <section id="solution">
+    <div class="grid-two">
+      <div class="card">
+        <h2 class="h2" data-i18n="solution_title">Наше рішення</h2>
+        <ul class="clean">
+          <li data-i18n="solution_li1"><b>Симуляції атак:</b> фішинг-листи, шкідливі посилання, соцінженерія.</li>
+          <li data-i18n="solution_li2"><b>AI-помічник SecuBot:</b> пояснює, що було небезпечно, навчає “як правильно”.</li>
+          <li data-i18n="solution_li3"><b>Аналітика ризиків:</b> менеджер бачить рейтинг безпеки по відділах.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="how">
+        <h2 class="h2" data-i18n="how_title">Як це працює</h2>
+        <ol class="clean">
+          <li data-i18n="how_li1">Працівник отримує реалістну симуляцію атаки.</li>
+          <li data-i18n="how_li2">AI одразу дає персональний фідбек і поради.</li>
+          <li data-i18n="how_li3">HR / керівництво бачить слабкі місця і план покращення.</li>
+        </ol>
+        <div class="highlight-block" data-i18n="how_note">
+          Це не просто “курс”. Це система зниження людського ризику.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТАРИФИ -->
+  <section id="pricing">
+    <div class="card">
+      <h2 class="h2" data-i18n="pricing_title">Тарифи (early access)</h2>
+      <table class="price-table">
+        <tr>
+          <th data-i18n="pricing_col_plan">План</th>
+          <th data-i18n="pricing_col_for">Для кого</th>
+          <th data-i18n="pricing_col_inc">Що входить</th>
+          <th class="t-center" data-i18n="pricing_col_price">Ціна / рік</th>
+        </tr>
+        <tr>
+          <td data-i18n="pricing_row1_name">Solo</td>
+          <td data-i18n="pricing_row1_for">Окремий спеціаліст</td>
+          <td data-i18n="pricing_row1_inc">Курси + базові симуляції</td>
+          <td class="t-center" data-i18n="pricing_row1_price">$60</td>
+        </tr>
+        <tr>
+          <td data-i18n="pricing_row2_name">Team</td>
+          <td data-i18n="pricing_row2_for">До ~20 людей</td>
+          <td data-i18n="pricing_row2_inc">Панель менеджера, сертифікати</td>
+          <td class="t-center" data-i18n="pricing_row2_price">$600</td>
+        </tr>
+        <tr>
+          <td data-i18n="pricing_row3_name">Corporate</td>
+          <td data-i18n="pricing_row3_for">До ~100 людей</td>
+          <td data-i18n="pricing_row3_inc">Аналітика ризиків, кастомні сценарії атак</td>
+          <td class="t-center" data-i18n="pricing_row3_price">$3000</td>
+        </tr>
+      </table>
+
+      <div class="flex-row" style="margin-top:16px;">
+        <button class="btn btn-primary" data-open="preModal" data-i18n="pricing_cta_pre">
+          Передзамовити доступ
+        </button>
+        <button class="btn btn-ghost" data-open="pilotModal" data-i18n="pricing_cta_pilot">
+          Запросити пілотне впровадження
+        </button>
+      </div>
+
+      <p class="small-note" style="margin-top:12px;" data-i18n="pricing_note">
+        Пілот (1–2 місяці): налаштування тренінгу + звіт про людські уразливості.
+      </p>
+    </div>
+  </section>
+
+  <!-- ПІДТРИМАТИ -->
+  <section id="support">
+    <div class="card">
+      <h2 class="h2" data-i18n="support_title">Підтримати проєкт та отримати бейдж</h2>
+      <p class="lead" data-i18n="support_lead">
+        Ви допомагаєте побудувати українську платформу кіберзахисту. Ми дякуємо офіційно.
+      </p>
+
+      <ul class="clean">
+        <li data-i18n="support_li1"><b>Supporter</b> — від 200 грн → цифровий бейдж “Supporter”.</li>
+        <li data-i18n="support_li2"><b>Defender</b> — від 1000 грн → бейдж “Defender” + ранній доступ до одного модуля.</li>
+        <li data-i18n="support_li3"><b>Guardian</b> — від 5000 грн → бейдж “Guardian” + доступ до повного тренінгу після релізу.</li>
+      </ul>
+
+      <div class="highlight-block" style="margin-top:12px;" data-i18n="support_note">
+        Після оплати ви отримаєте персональний бейдж підтримки та можете вказати статус у LinkedIn як
+        “Early Supporter of SecuLearn AI”.
+      </div>
+
+      <div class="flex-row" style="margin-top:16px;">
+        <button class="btn btn-primary" data-open="donateModal" data-i18n="support_cta_main">
+          Підтримати проєкт
+        </button>
+        <button class="btn btn-ghost" data-i18n="support_cta_more">
+          Дізнатись більше
+        </button>
+      </div>
+
+      <p class="small-note" style="margin-top:12px;" data-i18n="support_paynote">
+        Оплата буде можлива через Monobank або WayForPay.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="card">
+      <h2 class="h2" data-i18n="faq_title">FAQ</h2>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q1">Це складно для співробітників?</div>
+        <div class="faq-a" data-i18n="faq_a1">Ні. Це не “технічний курс для айтішників”. Це симуляції реальних ситуацій у звичайній роботі: листи, посилання, запити у месенджері.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q2">Чи є мобільна версія?</div>
+        <div class="faq-a" data-i18n="faq_a2">Так. Платформа адаптована під смартфони. Також планується PWA, щоб запускати як застосунок.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q3">Чи отримає керівництво офіційний звіт?</div>
+        <div class="faq-a" data-i18n="faq_a3">Так. Після пілоту ми готуємо звіт про поведінкові ризики команди: хто натискає на підозрілі лінки, які відділи найбільш уразливі.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q4">Це підходить держсектору?</div>
+        <div class="faq-a" data-i18n="faq_a4">Так. Ми готуємо сценарії з урахуванням саме українського контексту (документообіг, публічні закупівлі, службові листи).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" data-i18n="faq_q5">Що з безпекою даних?</div>
+        <div class="faq-a" data-i18n="faq_a5">Ми плануємо зберігати дані в ЄС/Україні, шифрувати результати симуляцій та впровадити контроль доступу (SSO / ролі).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA ФІНАЛ -->
+  <section id="pilot">
+    <div class="card cta-final">
+      <h2 class="h2" data-i18n="pilot_title">Готові протестувати на своїй команді?</h2>
+      <p class="lead" data-i18n="pilot_lead">Залиште заявку на пілот — ми надішлемо демо і погодимо наступні кроки.</p>
+      <button class="btn btn-primary" data-open="pilotModal" data-i18n="pilot_cta">
+        Подати заявку на пілот
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>© 2025 SecuLearn AI</div>
+    <div>
+      <span data-i18n="footer_contact_label">Контакт:</span>
+      <a href="mailto:arthur.semak@gmail.com">arthur.semak@gmail.com</a>
+    </div>
+    <div>
+      <a href="#legal" data-i18n="footer_privacy">Політика конфіденційності</a>
+      ·
+      <a href="#legal" data-i18n="footer_terms">Умови та повернення</a>
+    </div>
+    <div style="margin-top:8px;color:#586384;" data-i18n="footer_status">
+      MVP stage · шукаємо партнерів для пілоту
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<!-- ========== МОДАЛКИ ========== -->
+
+<!-- MODAL: Pilot request -->
+<div class="modal-overlay" id="pilotModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span data-i18n="modal_pilot_title">Заявка на пілот</span>
+      <button class="close-btn" data-close="pilotModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_company">Компанія</label>
+          <input class="input" id="pilot_company" placeholder="ТОВ Приклад" />
+        </div>
+        <div>
+          <label data-i18n="modal_site">Сайт / посилання</label>
+          <input class="input" id="pilot_site" placeholder="https://" />
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_contact">Контактна особа</label>
+          <input class="input" id="pilot_name" placeholder="Ім’я та посада" />
+        </div>
+        <div>
+          <label>Email</label>
+          <input class="input" id="pilot_email" placeholder="you@company.com" />
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_phone">Телефон</label>
+          <input class="input" id="pilot_phone" placeholder="+380..." />
+        </div>
+        <div>
+          <label data-i18n="modal_size">Розмір команди</label>
+          <select class="input" id="pilot_size">
+            <option>10–20</option>
+            <option>20–50</option>
+            <option>50–100</option>
+            <option>100+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_sector">Сфера</label>
+          <select class="input" id="pilot_sector">
+            <option>IT</option>
+            <option>Фінтех / банк</option>
+            <option>Державна установа</option>
+            <option>Освіта</option>
+            <option>Інше</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="modal_module">Пріоритетний модуль</label>
+          <select class="input" id="pilot_module">
+            <option>Phishing</option>
+            <option>Password hygiene</option>
+            <option>Social Engineering</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label data-i18n="modal_comment">Коментар</label>
+        <textarea class="input" id="pilot_note" placeholder="Коротко опишіть потреби"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="pilotModal" data-i18n="modal_cancel">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitPilot()" data-i18n="modal_send">Надіслати</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Preorder -->
+<div class="modal-overlay" id="preModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span data-i18n="modal_pre_title">Передзамовлення доступу</span>
+      <button class="close-btn" data-close="preModal">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-row-2col">
+        <div>
+          <label>Email</label>
+          <input class="input" id="pre_email" placeholder="you@email.com" />
+        </div>
+        <div>
+          <label data-i18n="modal_plan">План</label>
+          <select class="input" id="pre_plan">
+            <option data-i18n="modal_plan1">Solo — $60/рік</option>
+            <option data-i18n="modal_plan2">Team — $600/рік</option>
+            <option data-i18n="modal_plan3">Corporate — $3000/рік</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label data-i18n="modal_billing">Коментар / деталі білінгу</label>
+        <textarea class="input" id="pre_note" placeholder="Нам виставити рахунок як ФОП чи як юр.особі?"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="preModal" data-i18n="modal_cancel">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitPre()" data-i18n="modal_book">Забронювати</button>
+      </div>
+
+      <div class="highlight-block" style="margin-top:14px;" data-i18n="modal_pre_note">
+        Після релізу ми надішлемо рахунок і посилання на оплату.  
+        /* пізніше тут підключимо WayForPay */
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Donate -->
+<div class="modal-overlay" id="donateModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span data-i18n="modal_donate_title">Підтримати проєкт</span>
+      <button class="close-btn" data-close="donateModal">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-row-2col">
+        <div>
+          <label data-i18n="modal_tier">Рівень підтримки</label>
+          <select class="input" id="don_tier">
+            <option data-i18n="modal_tier1" value="Supporter">Supporter — від 200 грн</option>
+            <option data-i18n="modal_tier2" value="Defender">Defender — від 1000 грн</option>
+            <option data-i18n="modal_tier3" value="Guardian">Guardian — від 5000 грн</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="modal_amount">Сума (грн)</label>
+          <input class="input" id="don_amount" placeholder="200 / 500 / 1000..." />
+        </div>
+      </div>
+
+      <div>
+        <label data-i18n="modal_email_for_badge">Email для бейджа</label>
+        <input class="input" id="don_email" placeholder="you@email.com" />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" data-close="donateModal" data-i18n="modal_cancel">Скасувати</button>
+        <button class="btn btn-primary" onclick="submitDon()" data-i18n="modal_confirm">Підтвердити</button>
+      </div>
+
+      <div class="highlight-block" style="margin-top:14px;" data-i18n="modal_donate_note">
+        Після підтвердження ми надішлемо вам цифровий бейдж із рангом (Supporter / Defender / Guardian).  
+        /* пізніше тут буде Monobank / WayForPay */
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ====== Toast ======
+const toastEl = document.getElementById('toast');
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'), 3000);
+}
+
+// ====== Modals logic ======
+function openModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.add('active'); }
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.remove('active'); }
+}
+document.querySelectorAll("[data-open]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = btn.getAttribute("data-open");
+    openModal(target);
+  });
+});
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = btn.getAttribute("data-close");
+    closeModal(target);
+  });
+});
+
+// ====== Submit handlers (без бэка пока) ======
+function submitPilot(){
+  closeModal("pilotModal");
+  showToast(currentLangMap.toast_pilot || "Заявка на пілот відправлена. Ми зв’яжемось протягом 24 годин.");
+}
+function submitPre(){
+  closeModal("preModal");
+  showToast(currentLangMap.toast_pre || "Передзамовлення збережено. Ми надішлемо деталі на email.");
+}
+function submitDon(){
+  closeModal("donateModal");
+  showToast(currentLangMap.toast_don || "Дякуємо за підтримку! Ваш бейдж буде надіслано на email.");
+}
+
+// ====== i18n ======
+const langButtons = document.querySelectorAll(".lang-switch button");
+
+// словари
+const dict = {
+  uk: {
+    // nav
+    nav_problem:"Проблема",
+    nav_solution:"Рішення",
+    nav_how:"Як це працює",
+    nav_pricing:"Тарифи",
+    nav_support:"Підтримати",
+    nav_pilot:"Пілот",
+
+    // hero
+    hero_badge:"Кіберосвіта нового покоління",
+    hero_title:"Симуляції атак + AI-помічник + аналітика ризиків для вашої команди",
+    hero_sub:"Ми навчаємо співробітників розпізнавати загрози та показуємо керівництву, де компанія уразлива.",
+    cta_pilot:"Подати заявку на пілот",
+    cta_preorder:"Передзамовити зі знижкою 20%",
+    cta_support:"Підтримати проєкт",
+    hero_kpi1_desc:"інцидентів починаються з помилки людини",
+    hero_kpi2_desc:"швидше за звичайні “формальні курси”",
+    hero_kpi3_desc:"локалізація 🇺🇦",
+    hero_proof:"Ми вже ведемо перемовини з бізнесом та державним сектором в Україні щодо тестових впроваджень.",
+
+    // problem
+    problem_title:"Проблема",
+    problem_lead:"Український бізнес втрачає гроші через фішинг і людський фактор. Звичайні лекції не змінюють поведінку.",
+    problem_li1:"До <b>70%</b> інцидентів кібербезпеки починаються з дій співробітника.",
+    problem_li2:"Більшість “тренінгів” — це просто відео, які ніхто не слухає.",
+    problem_li3:"Керівництво не бачить, де саме команда уразлива.",
+    problem_src:"Джерела: CERT-UA, Verizon DBIR, власне опитування ринку (2025).",
+
+    pain_title:"Що болить керівництву",
+    pain_li1:"“Як мені довести аудиторам, що люди навчені?”",
+    pain_li2:"“Де найслабше місце: бухгалтерія? закупівлі? ІТ-відділ?”",
+    pain_li3:"“Чи стане хтось крайнім, якщо нас зламають через фішинг?”",
+    pain_note:"SecuLearn AI вирішує це не теорією, а практикою і вимірюваними метриками ризику.",
+
+    // solution / how
+    solution_title:"Наше рішення",
+    solution_li1:"<b>Симуляції атак:</b> фішинг-листи, шкідливі посилання, соцінженерія.",
+    solution_li2:"<b>AI-помічник SecuBot:</b> пояснює, що було небезпечно, навчає “як правильно”.",
+    solution_li3:"<b>Аналітика ризиків:</b> менеджер бачить рейтинг безпеки по відділах.",
+
+    how_title:"Як це працює",
+    how_li1:"Працівник отримує реалістну симуляцію атаки.",
+    how_li2:"AI одразу дає персональний фідбек і поради.",
+    how_li3:"HR / керівництво бачить слабкі місця і план покращення.",
+    how_note:"Це не просто “курс”. Це система зниження людського ризику.",
+
+    // pricing
+    pricing_title:"Тарифи (early access)",
+    pricing_col_plan:"План",
+    pricing_col_for:"Для кого",
+    pricing_col_inc:"Що входить",
+    pricing_col_price:"Ціна / рік",
+
+    pricing_row1_name:"Solo",
+    pricing_row1_for:"Окремий спеціаліст",
+    pricing_row1_inc:"Курси + базові симуляції",
+    pricing_row1_price:"$60",
+
+    pricing_row2_name:"Team",
+    pricing_row2_for:"До ~20 людей",
+    pricing_row2_inc:"Панель менеджера, сертифікати",
+    pricing_row2_price:"$600",
+
+    pricing_row3_name:"Corporate",
+    pricing_row3_for:"До ~100 людей",
+    pricing_row3_inc:"Аналітика ризиків, кастомні сценарії атак",
+    pricing_row3_price:"$3000",
+
+    pricing_cta_pre:"Передзамовити доступ",
+    pricing_cta_pilot:"Запросити пілотне впровадження",
+    pricing_note:"Пілот (1–2 місяці): налаштування тренінгу + звіт про людські уразливості.",
+
+    // support
+    support_title:"Підтримати проєкт та отримати бейдж",
+    support_lead:"Ви допомагаєте побудувати українську платформу кіберзахисту. Ми дякуємо офіційно.",
+    support_li1:"<b>Supporter</b> — від 200 грн → цифровий бейдж “Supporter”.",
+    support_li2:"<b>Defender</b> — від 1000 грн → бейдж “Defender” + ранній доступ до одного модуля.",
+    support_li3:"<b>Guardian</b> — від 5000 грн → бейдж “Guardian” + доступ до повного тренінгу після релізу.",
+    support_note:"Після оплати ви отримаєте персональний бейдж підтримки та можете вказати статус у LinkedIn як “Early Supporter of SecuLearn AI”.",
+    support_cta_main:"Підтримати проєкт",
+    support_cta_more:"Дізнатись більше",
+    support_paynote:"Оплата буде можлива через Monobank або WayForPay.",
+
+    // faq
+    faq_title:"FAQ",
+    faq_q1:"Це складно для співробітників?",
+    faq_a1:"Ні. Це не “технічний курс для айтішників”. Це симуляції реальних ситуацій у звичайній роботі: листи, посилання, запити у месенджері.",
+    faq_q2:"Чи є мобільна версія?",
+    faq_a2:"Так. Платформа адаптована під смартфони. Також планується PWA, щоб запускати як застосунок.",
+    faq_q3:"Чи отримає керівництво офіційний звіт?",
+    faq_a3:"Так. Після пілоту ми готуємо звіт про поведінкові ризики команди: хто натискає на підозрілі лінки, які відділи найбільш уразливі.",
+    faq_q4:"Це підходить держсектору?",
+    faq_a4:"Так. Ми готуємо сценарії з урахуванням саме українського контексту (документообіг, публічні закупівлі, службові листи).",
+    faq_q5:"Що з безпекою даних?",
+    faq_a5:"Ми плануємо зберігати дані в ЄС/Україні, шифрувати результати симуляцій та впровадити контроль доступу (SSO / ролі).",
+
+    // pilot cta
+    pilot_title:"Готові протестувати на своїй команді?",
+    pilot_lead:"Залиште заявку на пілот — ми надішлемо демо і погодимо наступні кроки.",
+    pilot_cta:"Подати заявку на пілот",
+
+    // footer
+    footer_contact_label:"Контакт:",
+    footer_privacy:"Політика конфіденційності",
+    footer_terms:"Умови та повернення",
+    footer_status:"MVP stage · шукаємо партнерів для пілоту",
+
+    // toast
+    toast_default:"Дякуємо! Ми зв’яжемось протягом 24 годин.",
+    toast_pilot:"Заявка на пілот відправлена. Ми зв’яжемось протягом 24 годин.",
+    toast_pre:"Передзамовлення збережено. Ми надішлемо деталі на email.",
+    toast_don:"Дякуємо за підтримку! Ваш бейдж буде надіслано на email.",
+
+    // modals
+    modal_pilot_title:"Заявка на пілот",
+    modal_pre_title:"Передзамовлення доступу",
+    modal_donate_title:"Підтримати проєкт",
+
+    modal_company:"Компанія",
+    modal_site:"Сайт / посилання",
+    modal_contact:"Контактна особа",
+    modal_phone:"Телефон",
+    modal_size:"Розмір команди",
+    modal_sector:"Сфера",
+    modal_module:"Пріоритетний модуль",
+    modal_comment:"Коментар",
+    modal_plan:"План",
+    modal_plan1:"Solo — $60/рік",
+    modal_plan2:"Team — $600/рік",
+    modal_plan3:"Corporate — $3000/рік",
+    modal_billing:"Коментар / деталі білінгу",
+    modal_tier:"Рівень підтримки",
+    modal_tier1:"Supporter — від 200 грн",
+    modal_tier2:"Defender — від 1000 грн",
+    modal_tier3:"Guardian — від 5000 грн",
+    modal_amount:"Сума (грн)",
+    modal_email_for_badge:"Email для бейджа",
+
+    modal_cancel:"Скасувати",
+    modal_send:"Надіслати",
+    modal_book:"Забронювати",
+    modal_confirm:"Підтвердити",
+
+    modal_pre_note:"Після релізу ми надішлемо рахунок і посилання на оплату.  /* пізніше тут підключимо WayForPay */",
+    modal_donate_note:"Після підтвердження ми надішлемо вам цифровий бейдж із рангом (Supporter / Defender / Guardian).  /* пізніше тут буде Monobank / WayForPay */"
+  },
+
+  en: {
+    nav_problem:"The Problem",
+    nav_solution:"Our Solution",
+    nav_how:"How it Works",
+    nav_pricing:"Pricing",
+    nav_support:"Support Us",
+    nav_pilot:"Pilot",
+
+    hero_badge:"Next-gen cyber awareness",
+    hero_title:"Attack simulations + AI assistant + risk analytics for your team",
+    hero_sub:"We train your people to spot threats and show leadership exactly where you're exposed.",
+    cta_pilot:"Request Pilot Access",
+    cta_preorder:"Pre-order with 20% off",
+    cta_support:"Support the project",
+    hero_kpi1_desc:"of incidents start with human error",
+    hero_kpi2_desc:"faster than boring compliance trainings",
+    hero_kpi3_desc:"100% localized 🇺🇦",
+    hero_proof:"We are already in discussions with businesses and public sector in Ukraine about pilot deployments.",
+
+    problem_title:"The Problem",
+    problem_lead:"Ukrainian orgs lose money to phishing and social engineering. Traditional ‘watch a video’ training doesn’t change behavior.",
+    problem_li1:"Up to <b>70%</b> of security incidents begin with an employee action.",
+    problem_li2:"Most ‘trainings’ are just videos nobody actually follows.",
+    problem_li3:"Leadership has no clear view of where the human weak spots are.",
+    problem_src:"Sources: CERT-UA, Verizon DBIR, our market interviews (2025).",
+
+    pain_title:"What leadership worries about",
+    pain_li1:"“How do I prove to auditors that staff are trained?”",
+    pain_li2:"“Where’s the weakest point: finance? procurement? IT?”",
+    pain_li3:"“Will someone personally take the blame if we get breached through phishing?”",
+    pain_note:"SecuLearn AI solves this with measurable behavior change and risk scoring, not just theory.",
+
+    solution_title:"Our Solution",
+    solution_li1:"<b>Attack simulations:</b> phishing emails, malicious links, social engineering.",
+    solution_li2:"<b>SecuBot AI coach:</b> explains what was risky and teaches correct response instantly.",
+    solution_li3:"<b>Risk analytics:</b> managers see department-level security posture.",
+
+    how_title:"How it Works",
+    how_li1:"An employee is hit with a realistic attack scenario.",
+    how_li2:"AI gives instant personal feedback and coaching.",
+    how_li3:"HR / leadership gets a risk report and improvement plan.",
+    how_note:"This is not ‘another course’. It’s a human risk reduction system.",
+
+    pricing_title:"Pricing (early access)",
+    pricing_col_plan:"Plan",
+    pricing_col_for:"For",
+    pricing_col_inc:"Includes",
+    pricing_col_price:"Price / year",
+
+    pricing_row1_name:"Solo",
+    pricing_row1_for:"Individual professional",
+    pricing_row1_inc:"Training modules + basic simulations",
+    pricing_row1_price:"$60",
+
+    pricing_row2_name:"Team",
+    pricing_row2_for:"Up to ~20 people",
+    pricing_row2_inc:"Manager dashboard, certificates",
+    pricing_row2_price:"$600",
+
+    pricing_row3_name:"Corporate",
+    pricing_row3_for:"Up to ~100 people",
+    pricing_row3_inc:"Risk analytics, custom attack scenarios",
+    pricing_row3_price:"$3000",
+
+    pricing_cta_pre:"Pre-order access",
+    pricing_cta_pilot:"Request pilot rollout",
+    pricing_note:"Pilot (1–2 months): setup + human risk report for your org.",
+
+    support_title:"Support the project & get your badge",
+    support_lead:"You’re helping build a Ukrainian cyber-awareness platform. We thank you publicly.",
+    support_li1:"<b>Supporter</b> — from 200₴ → digital “Supporter” badge.",
+    support_li2:"<b>Defender</b> — from 1000₴ → “Defender” badge + early access to one module.",
+    support_li3:"<b>Guardian</b> — from 5000₴ → “Guardian” badge + full training access after launch.",
+    support_note:"After payment you’ll receive a personal supporter badge and can call yourself “Early Supporter of SecuLearn AI” on LinkedIn.",
+    support_cta_main:"Support the project",
+    support_cta_more:"Learn more",
+    support_paynote:"Payment via Monobank or WayForPay will be available.",
+
+    faq_title:"FAQ",
+    faq_q1:"Is this too technical for regular staff?",
+    faq_a1:"No. It’s not ‘for hackers’. It’s real-world behavior: emails, links, “is this message legit?”.",
+    faq_q2:"Does it work on mobile?",
+    faq_a2:"Yes. Works on phones. We’re also planning a PWA so it can run like an app.",
+    faq_q3:"Do executives get an official report?",
+    faq_a3:"Yes. After the pilot we deliver a human risk report: who clicks suspicious links, which departments are most exposed.",
+    faq_q4:"Can public sector use it?",
+    faq_a4:"Yes. We tailor content to Ukrainian workflows like procurement, document flow, official requests.",
+    faq_q5:"What about data security?",
+    faq_a5:"We plan EU/UA data storage, encrypted simulation results, and controlled access (SSO / roles).",
+
+    pilot_title:"Ready to test with your team?",
+    pilot_lead:"Leave a pilot request — we’ll send a short demo and propose next steps.",
+    pilot_cta:"Request pilot access",
+
+    footer_contact_label:"Contact:",
+    footer_privacy:"Privacy Policy",
+    footer_terms:"Terms & Refunds",
+    footer_status:"MVP stage · seeking pilot partners",
+
+    toast_default:"Thanks! We’ll get back within 24h.",
+    toast_pilot:"Pilot request sent. We’ll contact you within 24h.",
+    toast_pre:"Pre-order saved. We’ll email you details.",
+    toast_don:"Thank you for supporting us! Your badge will be sent to your email.",
+
+    modal_pilot_title:"Pilot request",
+    modal_pre_title:"Pre-order access",
+    modal_donate_title:"Support the project",
+
+    modal_company:"Company",
+    modal_site:"Website / link",
+    modal_contact:"Contact person",
+    modal_phone:"Phone",
+    modal_size:"Team size",
+    modal_sector:"Sector",
+    modal_module:"Priority module",
+    modal_comment:"Comment",
+    modal_plan:"Plan",
+    modal_plan1:"Solo — $60/year",
+    modal_plan2:"Team — $600/year",
+    modal_plan3:"Corporate — $3000/year",
+    modal_billing:"Billing notes / details",
+    modal_tier:"Support level",
+    modal_tier1:"Supporter — from 200₴",
+    modal_tier2:"Defender — from 1000₴",
+    modal_tier3:"Guardian — from 5000₴",
+    modal_amount:"Amount (₴)",
+    modal_email_for_badge:"Email for badge",
+
+    modal_cancel:"Cancel",
+    modal_send:"Send",
+    modal_book:"Reserve",
+    modal_confirm:"Confirm",
+
+    modal_pre_note:"After launch we’ll send an invoice and payment link.  /* WayForPay coming next */",
+    modal_donate_note:"After confirmation we’ll send you a digital supporter badge (Supporter / Defender / Guardian).  /* Monobank / WayForPay next */"
+  },
+
+  pl: {
+    nav_problem:"Problem",
+    nav_solution:"Rozwiązanie",
+    nav_how:"Jak to działa",
+    nav_pricing:"Cennik",
+    nav_support:"Wesprzyj",
+    nav_pilot:"Pilotaż",
+
+    hero_badge:"Edukacja cyber nowej generacji",
+    hero_title:"Symulacje ataków + asystent AI + analityka ryzyka dla Twojego zespołu",
+    hero_sub:"Szkolimy ludzi, aby rozpoznawali zagrożenia, i pokazujemy zarządowi, gdzie firma jest narażona.",
+    cta_pilot:"Zgłoś pilotaż",
+    cta_preorder:"Przedzamówienie -20%",
+    cta_support:"Wesprzyj projekt",
+    hero_kpi1_desc:"incydentów zaczyna się od błędu ludzkiego",
+    hero_kpi2_desc:"szybciej niż nudne szkolenia zgodności",
+    hero_kpi3_desc:"100% lokalizacja 🇺🇦",
+    hero_proof:"Prowadzimy już rozmowy z firmami i sektorem publicznym na Ukrainie w sprawie testowych wdrożeń.",
+
+    problem_title:"Problem",
+    problem_lead:"Firmy tracą pieniądze przez phishing i socjotechnikę. Standardowe szkolenia wideo nie zmieniają zachowania.",
+    problem_li1:"Do <b>70%</b> incydentów bezpieczeństwa zaczyna się od działania pracownika.",
+    problem_li2:"Większość „szkoleń” to tylko wideo, którego nikt tak naprawdę nie słucha.",
+    problem_li3:"Zarząd nie widzi jasno, gdzie są najsłabsze punkty ludzkie.",
+    problem_src:"Źródła: CERT-UA, Verizon DBIR, nasze wywiady rynkowe (2025).",
+
+    pain_title:"Czego boi się zarząd",
+    pain_li1:"„Jak mam udowodnić audytorom, że ludzie są przeszkoleni?”",
+    pain_li2:"„Gdzie jest najsłabszy punkt: księgowość? zakupy? IT?”",
+    pain_li3:"„Czy ktoś dostanie po głowie, jeśli wejdą przez phishing?”",
+    pain_note:"SecuLearn AI rozwiązuje to poprzez mierzalną zmianę zachowań i scoring ryzyka, a nie teorię.",
+
+    solution_title:"Nasze rozwiązanie",
+    solution_li1:"<b>Symulacje ataków:</b> phishing, złośliwe linki, socjotechnika.",
+    solution_li2:"<b>SecuBot (AI):</b> natychmiast tłumaczy, co było ryzykowne, i jak zareagować prawidłowo.",
+    solution_li3:"<b>Analityka ryzyka:</b> menedżer widzi poziom bezpieczeństwa każdego działu.",
+
+    how_title:"Jak to działa",
+    how_li1:"Pracownik dostaje realistyczny scenariusz ataku.",
+    how_li2:"AI natychmiast daje spersonalizowany feedback i wskazówki.",
+    how_li3:"HR / zarząd otrzymuje raport ryzyka i plan poprawy.",
+    how_note:"To nie jest „kolejny kurs”. To system redukcji ryzyka ludzkiego.",
+
+    pricing_title:"Cennik (wczesny dostęp)",
+    pricing_col_plan:"Plan",
+    pricing_col_for:"Dla kogo",
+    pricing_col_inc:"Zawiera",
+    pricing_col_price:"Cena / rok",
+
+    pricing_row1_name:"Solo",
+    pricing_row1_for:"Użytkownik indywidualny",
+    pricing_row1_inc:"Moduły szkoleniowe + podstawowe symulacje",
+    pricing_row1_price:"$60",
+
+    pricing_row2_name:"Team",
+    pricing_row2_for:"Do ~20 osób",
+    pricing_row2_inc:"Panel menedżera, certyfikaty",
+    pricing_row2_price:"$600",
+
+    pricing_row3_name:"Corporate",
+    pricing_row3_for:"Do ~100 osób",
+    pricing_row3_inc:"Analityka ryzyka, niestandardowe scenariusze ataku",
+    pricing_row3_price:"$3000",
+
+    pricing_cta_pre:"Przedzamów dostęp",
+    pricing_cta_pilot:"Poproś o pilotaż",
+    pricing_note:"Pilotaż (1–2 miesiące): konfiguracja + raport ryzyka ludzkiego dla twojej organizacji.",
+
+    support_title:"Wesprzyj projekt i odbierz odznakę",
+    support_lead:"Pomagasz zbudować ukraińską platformę świadomości cyberzagrożeń. Dziękujemy oficjalnie.",
+    support_li1:"<b>Supporter</b> — od 200₴ → cyfrowa odznaka „Supporter”.",
+    support_li2:"<b>Defender</b> — od 1000₴ → odznaka „Defender” + wczesny dostęp do jednego modułu.",
+    support_li3:"<b>Guardian</b> — od 5000₴ → odznaka „Guardian” + pełny dostęp szkoleniowy po starcie.",
+    support_note:"Po płatności otrzymasz swoją personalną odznakę wsparcia i możesz nazwać się „Early Supporter of SecuLearn AI” na LinkedIn.",
+    support_cta_main:"Wesprzyj projekt",
+    support_cta_more:"Dowiedz się więcej",
+    support_paynote:"Płatność Monobank / WayForPay wkrótce dostępna.",
+
+    faq_title:"FAQ",
+    faq_q1:"Czy to jest za trudne dla zwykłych pracowników?",
+    faq_a1:"Nie. To nie jest kurs dla hakerów. To są prawdziwe sytuacje z codziennej pracy: e-maile, linki, „czy to jest bezpieczne?”.",
+    faq_q2:"Czy działa na telefonie?",
+    faq_a2:"Tak. Działa na smartfonach. Planujemy też PWA jako aplikację.",
+    faq_q3:"Czy zarząd dostaje oficjalny raport?",
+    faq_a3:"Tak. Po pilotażu dostarczamy raport ryzyka ludzkiego: kto klika podejrzane linki, które działy są najbardziej narażone.",
+    faq_q4:"Czy nadaje się dla sektora publicznego?",
+    faq_a4:"Tak. Dostosowujemy treści do ukraińskich realiów (zamówienia publiczne, obieg dokumentów, oficjalne pisma).",
+    faq_q5:"A co z bezpieczeństwem danych?",
+    faq_a5:"Planujemy przechowywać dane w UE/UA, szyfrować wyniki symulacji i kontrolować dostęp (SSO / role).",
+
+    pilot_title:"Gotowi przetestować w swoim zespole?",
+    pilot_lead:"Zostaw zgłoszenie pilotażu — wyślemy demo i zaproponujemy kolejne kroki.",
+    pilot_cta:"Zgłoś pilotaż",
+
+    footer_contact_label:"Kontakt:",
+    footer_privacy:"Polityka prywatności",
+    footer_terms:"Warunki i zwroty",
+    footer_status:"Etap MVP · szukamy partnerów pilotażowych",
+
+    toast_default:"Dziękujemy! Skontaktujemy się w ciągu 24h.",
+    toast_pilot:"Zgłoszenie pilotażu wysłane. Skontaktujemy się w ciągu 24h.",
+    toast_pre:"Przedzamówienie zapisane. Szczegóły wyślemy mailem.",
+    toast_don:"Dziękujemy za wsparcie! Odznaka zostanie wysłana na e-mail.",
+
+    modal_pilot_title:"Zgłoszenie pilotażu",
+    modal_pre_title:"Przedzamówienie dostępu",
+    modal_donate_title:"Wesprzyj projekt",
+
+    modal_company:"Firma",
+    modal_site:"Strona / link",
+    modal_contact:"Osoba kontaktowa",
+    modal_phone:"Telefon",
+    modal_size:"Wielkość zespołu",
+    modal_sector:"Sektor",
+    modal_module:"Moduł priorytetowy",
+    modal_comment:"Komentarz",
+    modal_plan:"Plan",
+    modal_plan1:"Solo — $60/rok",
+    modal_plan2:"Team — $600/rok",
+    modal_plan3:"Corporate — $3000/rok",
+    modal_billing:"Uwagi rozliczeniowe / billing",
+    modal_tier:"Poziom wsparcia",
+    modal_tier1:"Supporter — od 200₴",
+    modal_tier2:"Defender — od 1000₴",
+    modal_tier3:"Guardian — od 5000₴",
+    modal_amount:"Kwota (₴)",
+    modal_email_for_badge:"E-mail do odznaki",
+
+    modal_cancel:"Anuluj",
+    modal_send:"Wyślij",
+    modal_book:"Rezerwuj",
+    modal_confirm:"Potwierdź",
+
+    modal_pre_note:"Po starcie wyślemy fakturę i link do płatności.  /* WayForPay wkrótce */",
+    modal_donate_note:"Po potwierdzeniu wyślemy Ci cyfrową odznakę wsparcia (Supporter / Defender / Guardian).  /* Monobank / WayForPay wkrótce */"
+  }
+};
+
+let currentLang = "uk";
+let currentLangMap = dict[currentLang];
+
+// массовое применение перевода
+function applyLang(lang){
+  currentLang = lang;
+  currentLangMap = dict[lang] || dict.uk;
+
+  // Подсветка активной кнопки
+  document.querySelectorAll(".lang-switch button").forEach(b=>{
+    if(b.getAttribute("data-lang")===lang){
+      b.classList.add("active");
+    } else {
+      b.classList.remove("active");
+    }
+  });
+
+  // Пройти по всем элементам с data-i18n
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if(!key) return;
+    if(currentLangMap[key] !== undefined){
+      // ВАЖНО: есть тексты с <b>...</b>, их надо вставлять как HTML
+      el.innerHTML = currentLangMap[key];
+    }
+  });
+}
+
+// навес клика на кнопки языка
+langButtons.forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    const lang = btn.getAttribute("data-lang") || "uk";
+    applyLang(lang);
+  });
+});
+
+// дефолт — украинский
+applyLang("uk");
+</script>
+
+</body>
+</html>

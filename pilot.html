@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SecuLearn AI — Заявка на пілот</title>
+<meta name="description" content="Подайте заявку на пілотне впровадження SecuLearn AI: симуляції атак, навчання співробітників, аналітика ризиків для керівництва.">
+<link rel="icon" type="image/png" href="favicon.png" />
+<style>
+:root {
+  --bg:#0b0e1a;
+  --fg:#eaf1ff;
+  --muted:#a5b1c7;
+  --card:#11162a;
+  --line:#223054;
+  --brand1:#00c6c2;
+  --brand2:#6b4eff;
+  --radius-xl:20px;
+  --radius-lg:14px;
+  --shadow:0 24px 60px rgba(0,0,0,.6);
+  --grad-ui:
+    radial-gradient(1200px 600px at 80% -10%,rgba(107,78,255,.22),transparent 60%),
+    radial-gradient(900px 400px at 0% 100%,rgba(0,198,194,.22),transparent 60%),
+    var(--bg);
+  --button-grad:linear-gradient(135deg,var(--brand1),var(--brand2));
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body {
+  margin:0;
+  background:var(--grad-ui);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:20px 20px 80px;
+}
+
+/* HEADER */
+header.site-header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 24px;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:15px;
+  color:var(--fg);
+  text-decoration:none;
+}
+.logo-badge {
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--button-grad);
+  color:#001018;
+  font-weight:900;
+  font-size:14px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+.navbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+.navbar a {
+  color:var(--fg);
+  text-decoration:none;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:10px 14px;
+  border-radius:var(--radius-lg);
+}
+.navbar a:hover { background:rgba(255,255,255,.07); }
+.lang-switch {
+  display:flex;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+.lang-switch button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:8px;
+  line-height:1.2;
+}
+.lang-switch button.active {
+  background:rgba(255,255,255,.08);
+  color:var(--fg);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* TITLES / TEXT */
+section { margin-bottom:40px; }
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+.h1 {
+  font-size:2rem;
+  line-height:1.2;
+  font-weight:800;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+.lead {
+  color:var(--muted);
+  font-size:1rem;
+  margin:0 0 16px;
+}
+.badge-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  background:#0c1a33;
+  border:1px solid var(--line);
+  color:#cfe3ff;
+  padding:8px 12px;
+  border-radius:999px;
+  margin:0 0 12px 0;
+  white-space:nowrap;
+}
+.small-note {
+  font-size:.8rem;
+  line-height:1.4;
+  color:var(--muted);
+}
+
+/* GRID FORM BLOCKS */
+.form-grid {
+  display:grid;
+  gap:16px;
+}
+@media(min-width:720px){
+  .form-grid {
+    grid-template-columns:1fr 1fr;
+  }
+}
+.form-block {
+  background:#0d1730;
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+.form-block-title {
+  font-weight:700;
+  font-size:1rem;
+  margin:0 0 8px;
+  color:var(--fg);
+}
+.form-block-desc {
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.4;
+  margin:0 0 16px;
+}
+
+/* INPUTS */
+label {
+  font-size:.8rem;
+  color:#cfe3ff;
+  display:block;
+  margin-bottom:6px;
+  font-weight:500;
+}
+.input {
+  width:100%;
+  padding:12px 12px;
+  background:#0c1830;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--fg);
+  font-size:.9rem;
+  line-height:1.3;
+  margin-bottom:14px;
+}
+textarea.input {
+  min-height:80px;
+  resize:vertical;
+}
+.form-row-2col {
+  display:grid;
+  gap:12px;
+}
+@media(min-width:480px){
+  .form-row-2col {grid-template-columns:1fr 1fr;}
+}
+
+/* BUTTONS */
+.btn {
+  appearance:none;
+  border:0;
+  border-radius:var(--radius-lg);
+  font-weight:700;
+  cursor:pointer;
+  padding:12px 14px;
+  line-height:1.2;
+  box-shadow:0 16px 32px rgba(0,0,0,.6);
+  font-size:.9rem;
+}
+.btn-primary {
+  background:var(--button-grad);
+  color:#001018;
+}
+.btn-ghost {
+  background:transparent;
+  color:var(--fg);
+  border:2px solid var(--line);
+  font-size:.8rem;
+}
+.form-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+
+/* FOOTER */
+footer.site-footer {
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+  line-height:1.5;
+}
+footer.site-footer a {
+  color:var(--brand1);
+  text-decoration:none;
+}
+footer.site-footer a:hover{text-decoration:underline}
+
+/* TOAST + MODAL */
+.toast {
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  background:#0e233c;
+  border:1px solid var(--line);
+  color:#dff7ff;
+  border-radius:14px;
+  padding:12px 14px;
+  box-shadow:var(--shadow);
+  font-size:.8rem;
+  line-height:1.4;
+  opacity:0;
+  transform:translateY(10px);
+  transition:.25s;
+  z-index:9999;
+}
+.toast.show {
+  opacity:1;
+  transform:translateY(0);
+}
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(4,8,20,.7);
+  z-index:999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay.active {
+  display:flex;
+}
+.modal-box {
+  width:100%;
+  max-width:480px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.modal-head {
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+  font-size:1rem;
+  color:var(--fg);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-body { padding:20px; }
+.close-btn {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:.8rem;
+  padding:6px 8px;
+}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  Заявка на пілот відправлена. Ми зв’яжемось протягом 24 годин.
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="logo-badge">SL</span>
+      <span>SecuLearn&nbsp;AI</span>
+    </a>
+
+    <nav class="navbar">
+      <a href="index.html">Головна</a>
+      <a href="pricing.html">Тарифи</a>
+      <a href="support.html">Підтримати</a>
+      <a href="pilot.html" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);">Пілот</a>
+    </nav>
+
+    <div class="lang-switch">
+      <button class="active" data-lang="uk">UA</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="pl">PL</button>
+    </div>
+  </header>
+
+  <!-- HERO / INTRO -->
+  <section>
+    <div class="card">
+      <div class="badge-chip">Пілотне впровадження</div>
+      <h1 class="h1">Хочете перевірити кіберстійкість людей у вашій організації?</h1>
+      <p class="lead">
+        Ми запускаємо симульовані атаки (фішинг, соцінженерія тощо), навчаємо співробітників реагувати правильно і готуємо короткий звіт для керівництва про основні людські ризики.
+      </p>
+      <p class="small-note">
+        Пілот триває 1–2 місяці. Мета — показати реальний рівень вразливості персоналу й дати план дій.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORM BLOCKS -->
+  <section class="form-grid">
+
+    <!-- Блок 1: Компанія -->
+    <div class="form-block">
+      <div class="form-block-title">1. Дані організації</div>
+      <div class="form-block-desc">
+        Хто ви і як із вами зв’язатися.
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label>Назва компанії / установи</label>
+          <input class="input" id="pilot_company" placeholder="ТОВ Приклад">
+        </div>
+        <div>
+          <label>Сайт / посилання</label>
+          <input class="input" id="pilot_site" placeholder="https://">
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label>Контактна особа</label>
+          <input class="input" id="pilot_name" placeholder="Імʼя та посада">
+        </div>
+        <div>
+          <label>Email</label>
+          <input class="input" id="pilot_email" placeholder="you@company.com">
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label>Телефон / Telegram</label>
+          <input class="input" id="pilot_phone" placeholder="+380... / @handle">
+        </div>
+        <div>
+          <label>Сфера</label>
+          <select class="input" id="pilot_sector">
+            <option>IT</option>
+            <option>Фінтех / банк</option>
+            <option>Державна установа</option>
+            <option>Освіта</option>
+            <option>Інше</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Блок 2: Охоплення -->
+    <div class="form-block">
+      <div class="form-block-title">2. Кого включити в пілот</div>
+      <div class="form-block-desc">
+        Це допоможе нам підібрати сценарії атак та навантаження.
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label>Розмір команди (кількість людей)</label>
+          <select class="input" id="pilot_size">
+            <option>10–20</option>
+            <option>20–50</option>
+            <option>50–100</option>
+            <option>100+</option>
+          </select>
+        </div>
+        <div>
+          <label>Кого тестувати в першу чергу</label>
+          <select class="input" id="pilot_focus">
+            <option>Фінанси / бухгалтерія</option>
+            <option>HR / рекрутинг</option>
+            <option>Менеджмент / керівництво</option>
+            <option>Усі співробітники</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div>
+          <label>Пріоритетний модуль</label>
+          <select class="input" id="pilot_module">
+            <option>Phishing (лист / месенджер)</option>
+            <option>Password hygiene (паролі / 2FA)</option>
+            <option>Social Engineering (людський фактор)</option>
+          </select>
+        </div>
+        <div>
+          <label>Рівень чутливості даних</label>
+          <select class="input" id="pilot_sensitivity">
+            <option>Звичайна офісна робота</option>
+            <option>Конфіденційні фінансові дані</option>
+            <option>Критична інфраструктура / держтаємниця</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Блок 3: Додаткові коментарі -->
+    <div class="form-block" style="grid-column:1/-1;">
+      <div class="form-block-title">3. Додатково</div>
+      <div class="form-block-desc">
+        Якщо у вас уже були інциденти (фішинг, злив даних) — коротко опишіть, щоб ми точніше налаштували сценарії.
+      </div>
+
+      <div>
+        <label>Коментар</label>
+        <textarea class="input" id="pilot_note" placeholder="Наприклад: &quot;У березні був випадок, коли співробітник відповів на фішинговий лист від &quot;банку&quot;...&quot;"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="resetForm()">Очистити</button>
+        <button class="btn btn-primary" onclick="submitPilot()">Запросити пілот</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>© 2025 SecuLearn AI</div>
+    <div>
+      Контакт:
+      <a href="mailto:arthur.semak@gmail.com">arthur.semak@gmail.com</a>
+    </div>
+    <div>
+      <a href="legal.html">Політика конфіденційності</a>
+      ·
+      <a href="legal.html">Умови та повернення</a>
+    </div>
+    <div style="margin-top:8px;color:#586384;">
+      MVP stage · шукаємо партнерів для пілоту
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<!-- MODAL after submit -->
+<div class="modal-overlay" id="thanksModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>Дякуємо!</span>
+      <button class="close-btn" data-close="thanksModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--fg);font-size:.95rem;line-height:1.4;margin-top:0;">
+        Заявка отримана. Ми зв’яжемось протягом 24 годин, щоб узгодити деталі пілоту.
+      </p>
+      <p class="small-note" style="margin-bottom:0;">
+        Ви також можете написати напряму: <b>arthur.semak@gmail.com</b>
+      </p>
+      <div class="form-actions" style="margin-top:20px;">
+        <button class="btn btn-primary" data-close="thanksModal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Toast logic
+const toastEl = document.getElementById('toast');
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  setTimeout(()=>toastEl.classList.remove('show'),3000);
+}
+
+// Modal helpers
+function openModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.add('active'); }
+}
+function closeModal(id){
+  const m = document.getElementById(id);
+  if(m){ m.classList.remove('active'); }
+}
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const target = btn.getAttribute("data-close");
+    closeModal(target);
+  });
+});
+
+// Reset form (визуально)
+function resetForm(){
+  document.getElementById('pilot_company').value = "";
+  document.getElementById('pilot_site').value = "";
+  document.getElementById('pilot_name').value = "";
+  document.getElementById('pilot_email').value = "";
+  document.getElementById('pilot_phone').value = "";
+  document.getElementById('pilot_sector').selectedIndex = 0;
+  document.getElementById('pilot_size').selectedIndex = 0;
+  document.getElementById('pilot_focus').selectedIndex = 0;
+  document.getElementById('pilot_module').selectedIndex = 0;
+  document.getElementById('pilot_sensitivity').selectedIndex = 0;
+  document.getElementById('pilot_note').value = "";
+  showToast("Форму очищено");
+}
+
+// Submit pilot request (MVP режим)
+function submitPilot(){
+  // 1. тут можно собрать данные
+  const data = {
+    company: document.getElementById('pilot_company').value,
+    site: document.getElementById('pilot_site').value,
+    name: document.getElementById('pilot_name').value,
+    email: document.getElementById('pilot_email').value,
+    phone: document.getElementById('pilot_phone').value,
+    sector: document.getElementById('pilot_sector').value,
+    size: document.getElementById('pilot_size').value,
+    focus: document.getElementById('pilot_focus').value,
+    module: document.getElementById('pilot_module').value,
+    sensitivity: document.getElementById('pilot_sensitivity').value,
+    note: document.getElementById('pilot_note').value
+  };
+
+  // 2. на реальном сайте:
+  // fetch('https://formspree.io/f/...', {
+  //    method:'POST',
+  //    headers:{'Content-Type':'application/json'},
+  //    body: JSON.stringify(data)
+  // })
+
+  // 3. показать успех
+  openModal('thanksModal');
+  showToast("Заявку відправлено");
+}
+</script>
+
+</body>
+</html>

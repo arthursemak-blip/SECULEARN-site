@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SecuLearn AI — Правові умови</title>
+<meta name="description" content="Політика конфіденційності, умови використання та відмова від відповідальності платформи SecuLearn AI.">
+<link rel="icon" type="image/png" href="favicon.png" />
+<style>
+:root {
+  --bg:#0b0e1a;
+  --fg:#eaf1ff;
+  --muted:#a5b1c7;
+  --card:#11162a;
+  --line:#223054;
+  --brand1:#00c6c2;
+  --brand2:#6b4eff;
+  --radius-xl:20px;
+  --radius-lg:14px;
+  --shadow:0 24px 60px rgba(0,0,0,.6);
+  --grad-ui:
+    radial-gradient(1200px 600px at 80% -10%,rgba(107,78,255,.22),transparent 60%),
+    radial-gradient(900px 400px at 0% 100%,rgba(0,198,194,.22),transparent 60%),
+    var(--bg);
+  --button-grad:linear-gradient(135deg,var(--brand1),var(--brand2));
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body {
+  margin:0;
+  background:var(--grad-ui);
+  color:var(--fg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+.wrap {
+  max-width:1080px;
+  margin:0 auto;
+  padding:20px 20px 80px;
+}
+
+/* HEADER */
+header.site-header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0 24px;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  font-size:15px;
+  color:var(--fg);
+  text-decoration:none;
+}
+.logo-badge {
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--button-grad);
+  color:#001018;
+  font-weight:900;
+  font-size:14px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+.navbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+}
+.navbar a {
+  color:var(--fg);
+  text-decoration:none;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  padding:10px 14px;
+  border-radius:var(--radius-lg);
+}
+.navbar a:hover { background:rgba(255,255,255,.07); }
+
+.lang-switch {
+  display:flex;
+  gap:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+.lang-switch button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:8px;
+  line-height:1.2;
+}
+.lang-switch button.active {
+  background:rgba(255,255,255,.08);
+  color:var(--fg);
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* CONTENT */
+section {
+  margin-bottom:32px;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+.h1 {
+  font-size:2rem;
+  line-height:1.2;
+  font-weight:800;
+  margin:0 0 12px;
+  color:var(--fg);
+}
+.h2 {
+  font-size:1.2rem;
+  font-weight:700;
+  line-height:1.3;
+  color:var(--fg);
+  margin:0 0 10px;
+}
+.txt {
+  font-size:.95rem;
+  color:var(--muted);
+  line-height:1.5;
+  margin:0 0 16px;
+}
+.txt b {
+  color:var(--fg);
+  font-weight:600;
+}
+.list {
+  margin:0 0 16px 20px;
+  padding:0;
+  color:var(--muted);
+  font-size:.95rem;
+  line-height:1.5;
+}
+.list li {
+  margin-bottom:8px;
+}
+
+/* FOOTER */
+footer.site-footer {
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.8rem;
+  text-align:center;
+  line-height:1.5;
+}
+footer.site-footer a {
+  color:var(--brand1);
+  text-decoration:none;
+}
+footer.site-footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="logo-badge">SL</span>
+      <span>SecuLearn&nbsp;AI</span>
+    </a>
+
+    <nav class="navbar">
+      <a href="index.html">Головна</a>
+      <a href="pricing.html">Тарифи</a>
+      <a href="support.html">Підтримати</a>
+      <a href="pilot.html">Пілот</a>
+      <a href="legal.html" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);">Юридично</a>
+    </nav>
+
+    <div class="lang-switch">
+      <button class="active" data-lang="uk">UA</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="pl">PL</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section>
+    <div class="card">
+      <h1 class="h1">Правові умови та політика конфіденційності</h1>
+      <p class="txt">
+        Цей документ описує, як ми працюємо з даними, які зобов’язання беремо на себе і що очікуємо від вас як від користувачів або організацій, що беруть участь у пілотному впровадженні SecuLearn AI.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCK: Політика конфіденційності -->
+  <section>
+    <div class="card">
+      <h2 class="h2">1. Політика конфіденційності</h2>
+      <p class="txt">
+        Ми збираємо контактні дані (імʼя, email, телефон/Telegram, посаду) виключно для комунікації щодо пілотного впровадження або передзамовлення доступу до платформи.
+      </p>
+      <p class="txt">
+        <b>Ми не продаємо та не передаємо ваші контактні дані третім сторонам</b>, окрім випадків, коли це прямо необхідно для надання узгодленої послуги (наприклад, білінг через платіжні системи).
+      </p>
+      <p class="txt">
+        Для компаній-учасників ми також можемо збирати знеособлену статистику поведінки співробітників у симульованих кібер-атаках (наприклад: “Скільки людей клікнули на фішингове посилання”). Ці дані використовуються для формування звіту про ризики.
+      </p>
+      <p class="txt">
+        Ми <b>не збираємо фінансові паролі, токени доступу до банківських систем чи реальні внутрішні документи компанії</b>. Усі наші сценарії носять навчальний характер і не мають мети отримати доступ до реальних чутливих даних.
+      </p>
+      <p class="txt">
+        Ви можете запросити видалення ваших персональних даних, написавши на:
+        <b>arthur.semak@gmail.com</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCK: Відповідальність і межі -->
+  <section>
+    <div class="card">
+      <h2 class="h2">2. Відповідальність сторін</h2>
+      <p class="txt">
+        SecuLearn AI надає сервіс із навчання кібергігієні та симуляції соціальної інженерії, фішингу, атак через електронну пошту / месенджери тощо. Наша мета — показати людські фактори ризику і навчити правильній поведінці.
+      </p>
+      <ul class="list">
+        <li>
+          <b>Ми не є провайдером захисту інфраструктури</b> (мережевих елементів, серверів, сховищ тощо). Ми працюємо саме з людською складовою безпеки.
+        </li>
+        <li>
+          Рішення про впровадження наших рекомендацій (наприклад, зміну політик доступу чи процесів підтвердження платежів) приймає виключно керівництво клієнта.
+        </li>
+        <li>
+          Участь співробітників у симуляціях не звільняє компанію від необхідності мати базову технічну кібербезпеку (2FA, контроль доступів, резервні копії тощо).
+        </li>
+      </ul>
+      <p class="txt">
+        Ми не несемо відповідальності за інциденти безпеки, які сталися внаслідок відсутності або неналежної роботи технічних систем компанії-клієнта (антивірус, контроль пошти, сегментація мережі, тощо).
+      </p>
+      <p class="txt">
+        Водночас, якщо під час пілоту ми виявляємо критичні патерни ризикової поведінки (наприклад, фінансовий відділ підтверджує платіж “директору” з підробленої адреси), ми надаємо про це окреме попередження відповідальній особі з боку компанії.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCK: Умови користування та оплати -->
+  <section>
+    <div class="card">
+      <h2 class="h2">3. Умови користування та оплати</h2>
+      <p class="txt">
+        Доступ до продукту може надаватись за моделлю:
+      </p>
+      <ul class="list">
+        <li><b>Пілот</b> — короткострокове тестування (1–2 місяці) з обмеженою кількістю співробітників і фінальним звітом про ризики поведінки персоналу.</li>
+        <li><b>Річна підписка</b> — погоджена кількість користувачів, навчальні модулі, панель адміністратора, рейтинг ризику співробітників.</li>
+        <li><b>Підтримка / донат</b> — добровільна фінансова підтримка розробки продукту через сервіси на кшталт Monobank чи WayForPay. В такому разі ви можете отримати цифровий бейдж підтримувача (Supporter, Defender, Guardian).</li>
+      </ul>
+      <p class="txt">
+        Оплата за пілот або підписку може проводитись у безготівковій формі (юрособа/ФОП) або через онлайн-сервіси. Конкретні тарифи, обсяг функцій і тривалість доступу погоджуються окремо.
+      </p>
+      <p class="txt">
+        У випадку пілотного впровадження ми можемо просити контакт офіційної відповідальної особи з боку компанії (наприклад, керівника відділу або уповноваженого з безпеки), щоб уникнути несанкціонованих тестів усередині організації.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCK: Дані співробітників -->
+  <section>
+    <div class="card">
+      <h2 class="h2">4. Персональні дані співробітників у межах пілоту</h2>
+      <p class="txt">
+        Під час пілоту ми можемо показувати окремим призначеним адміністраторам (HR / безпека / керівництво) узагальнену інформацію щодо реакції співробітників на симульовані атаки.
+      </p>
+      <ul class="list">
+        <li>
+          Ми НЕ передаємо результати тестування конкретної людини публічно.
+        </li>
+        <li>
+          Ми НЕ публікуємо списки “хто клікнув на фішинг” на відкритих сторінках чи в загальному рейтингу.
+        </li>
+        <li>
+          Дані про залучених співробітників зберігаються стільки, скільки це потрібно для формування підсумкового звіту пілоту, після чого можуть бути знеособлені або видалені.
+        </li>
+      </ul>
+      <p class="txt">
+        Мета нашого продукту — навчити команду, а не покарати людину.
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCK: Зміни документу -->
+  <section>
+    <div class="card">
+      <h2 class="h2">5. Оновлення політики</h2>
+      <p class="txt">
+        Цей документ може оновлюватись у міру розвитку продукту, додавання нових модулів безпеки або змін у законодавстві.
+        Актуальна версія завжди доступна на цій сторінці.
+      </p>
+      <p class="txt">
+        Якщо у вас є запитання щодо конфіденційності, обробки даних або умов пілоту — напишіть нам на:
+        <b>arthur.semak@gmail.com</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>© 2025 SecuLearn AI</div>
+    <div>
+      Контакт:
+      <a href="mailto:arthur.semak@gmail.com">arthur.semak@gmail.com</a>
+    </div>
+    <div>
+      <a href="legal.html">Правові умови</a>
+      ·
+      <a href="pilot.html">Пілот впровадження</a>
+    </div>
+    <div style="margin-top:8px;color:#586384;">
+      MVP stage · шукаємо партнерів для пілоту
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+// язык-переключалка визуально (без реального i18n на этой странице пока)
+const langButtons=document.querySelectorAll(".lang-switch button");
+langButtons.forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    langButtons.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    // тут в будущем можно будет подключить словник i18n як на інших сторінках
+    alert("Локалізація сторінки legal ще в процесі. Поки доступна українська версія.");
+  });
+});
+</script>
+
+</body>
+</html>
